@@ -1,10 +1,10 @@
 /* GIMP RGB C-Source image dump (sphere.c) */
 
-#define GIMP_IMAGE_WIDTH (400)
-#define GIMP_IMAGE_HEIGHT (400)
-#define GIMP_IMAGE_BYTES_PER_PIXEL (2) /* 2:RGB16, 3:RGB, 4:RGBA */
-#define GIMP_IMAGE_PIXEL_DATA ((unsigned char*) GIMP_IMAGE_pixel_data)
-static const unsigned char GIMP_IMAGE_pixel_data[400 * 400 * 2 + 1] =
+#define SPHERE_WIDTH (400)
+#define SPHERE_HEIGHT (400)
+#define SPHERE_BYTES_PER_PIXEL (2) /* 2:RGB16, 3:RGB, 4:RGBA */
+#define SPHERE_PIXEL_DATA ((unsigned char*) SPHERE_pixel_data)
+static const unsigned char SPHERE_pixel_data[400 * 400 * 2 + 1] =
 ("\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377"
  "\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377"
  "\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377"
