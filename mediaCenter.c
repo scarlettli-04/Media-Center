@@ -10,6 +10,8 @@
 #include "KBD.h"
 #include "GLCD.h"
 #include "LED.h"
+// Images for photo gallery
+#include "sphere.c"
 
 #define __FI        1
 #define __USE_LCD   0							/* Uncomment to use the LCD */
@@ -63,7 +65,7 @@ uint32_t joystick;			// KBD value (i.e. joystick reading value)
 int loopExit = 0			// Variable to exit loop from switch case
 
 int menuSelect = 1;			// Track which option selected on main menu (default hover on first option)
-int gallerySelect;			// Track index of image gallery
+int gallerySelect = 1;		// Track index of image gallery
 int mp3Select;				// Track index of mp3 song playing
 
 // Signal definitions for threads
@@ -89,9 +91,7 @@ void delay (volatile unsigned int count) {
 
 /* ------------------------------------------------ Main Menu ------------------------------------------------ */
 void mainMenu (void const *argument) {
-	for (;;) {
-		joystick = get_button();									// Call function to get KBD value (i.e. joystick reading value) and store in variable
-		
+	for (;;) {		
 		#define __USE_LCD
 			GLCD_Init();											// Initialize graphical LCD (if enabled)
 			GLCD_Clear(White);										// Clear graphical LCD display
@@ -129,6 +129,8 @@ void mainMenu (void const *argument) {
 				GLCD_DisplayString(8, 0, __FI, "Pong");
 			#endif
 		}
+		
+		joystick = get_button();									// Call function to get KBD value (i.e. joystick reading value) and store in variable
 		
 		// Read joystick value to see what user selects
 		switch (joystick){
@@ -195,18 +197,35 @@ void photoGalleryMenu (void const *argument) {
 void photoGallery (void const *argument) {
 	for (;;) {
 		osSignalWait(signalGallery, osWaitForever);					// Photo gallery waits until it is signaled to run
-		gallerySelect = 0;
-		joystick = get_button();									// Call function to get KBD value (i.e. joystick reading value) and store in variable
 		
+		// loopExit is initially set to 0, so loop will run until it is set to 1 (user returns to main menu)
 		while (!loopExit) {
+			// Display images
+			if (gallerySelect == 1) {
+				GLCD_Clear(White);									// Clear graphical LCD display
+				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+			} else if (gallerySelect == 2) {
+				GLCD_Clear(White);									// Clear graphical LCD display
+				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+			} else {
+				GLCD_Clear(White);									// Clear graphical LCD display
+				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+			}
+
+			joystick = get_button();								// Call function to get KBD value (i.e. joystick reading value) and store in variable
+			
 			switch (joystick) {
 				case KBD_DOWN :
 					// Go to next image
-					gallerySelect++;
+					if (gallerySelect < 3){
+						gallerySelect++;
+					}
 					break;
 				case KBD_UP :
 					// Go to previous image
-					gallerySelect--;
+					if (gallerySelect > 1){
+						gallerySelect--;
+					}
 					break;
 				case KBD_LEFT :
 					// Go back to main menu
