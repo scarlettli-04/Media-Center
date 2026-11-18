@@ -206,7 +206,7 @@ void photoGallery (void const *argument) {
 				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
 			} else if (gallerySelect == 2) {
 				GLCD_Clear(White);									// Clear graphical LCD display
-				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+				GLCD_Bitmap(0, 0, RUBIXCUBE_WIDTH, RUBIXCUBE_HEIGHT, (unsigned char*)RUBIXCUBE_PIXEL_DATA);
 			} else {
 				GLCD_Clear(White);									// Clear graphical LCD display
 				GLCD_Bitmap(0, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
