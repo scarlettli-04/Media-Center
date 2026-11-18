@@ -10,6 +10,7 @@
 #include "KBD.h"
 #include "GLCD.h"
 #include "LED.h"
+#include "games.h"
 // Images for photo gallery
 #include "sphere.c"
 #include "rubixcube.c"
