@@ -10,10 +10,18 @@
 #include "GLCD.h"
 #include "LED.h"
 
-#define __FI_Big_Big	1
-#define __FI_Big_Small	0
+#define __FI_Big			1
+#define __FI_Small		0
 #define __USE_LCD   	0						/* Uncomment to use the LCD */
 
+// Bitband addresses to LEDs
+#define ADDRESS(x) (*((volatile unsigned long *)(x)))
+#define BitBand(x, y) ADDRESS(((unsigned long)(x) & 0xF0000000) | 0x02000000 |(((unsigned long)(x) & 0x000FFFFF) << 5) | ((y) << 2))
+#define LED1 BitBand(&LPC_GPIO1->FIOPIN, 28)
+#define LED2 BitBand(&LPC_GPIO1->FIOPIN, 29)
+#define LED3 BitBand(&LPC_GPIO1->FIOPIN, 31)
+#define LED4 BitBand(&LPC_GPIO2->FIOPIN, 2)
+#define LED5 BitBand(&LPC_GPIO2->FIOPIN, 3)
 
 /* -------------------------------------- Thread defintion and creation -------------------------------------- */
 // Thread functions
@@ -64,14 +72,14 @@ int Init_Thread (void) {
 
 /* ------------------------------------------------ Variables ------------------------------------------------ */
 uint32_t joystick;			// KBD value (i.e. joystick reading value)
-int loopExit = 0			// Variable to exit loop from switch case
-int select = 1;				// Track which option selected for any (default hover on first option)
+int loopExit = 0;				// Variable to exit loop from switch case
+int select = 1;					// Track which option selected for any (default hover on first option)
 
 // Signal definitions for threads
-#define signalMenu		    0x01
-#define signalGalleryMenu	0x02
-#define signalGallery    	0x03
-#define signalMp3yMenu	  	0x04
+#define signalMenu		    	0x01
+#define signalGalleryMenu		0x02
+#define signalGallery    		0x03
+#define signalMp3Menu	  		0x04
 #define signalMp3         	0x05
 #define signalGameMenu	  	0x06
 #define signalGame1        	0x07
@@ -89,46 +97,63 @@ void delay (volatile unsigned int count) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
+/* ------------------------------------------------ Main menu ------------------------------------------------ */
+/*	NOTE ON SMALL FONT USAGE:
+		Every 3 rows for the small font is 1 row for the big font
+		0: row 0-2
+		1: row 3-5
+		2: row 6-8
+		3: row 9-11
+		4: row 12-14
+		5: row 15-17
+		6: row 18-20
+		7: row 21-23
+		8: row 24-26
+		9: row 27-29
+*/
 void mainMenu (void const *argument) {
-	for (;;) {
-		select = 1;
-		
-		#define __USE_LCD
-			GLCD_Init();											// Initialize graphical LCD (if enabled)
+	select = 1;
+		#ifdef __USE_LCD
 			GLCD_Clear(White);										// Clear graphical LCD display
-			GLCD_SetBackColor(Blue);
+			GLCD_SetBackColor(Purple);
 			GLCD_SetTextColor(White);
+			GLCD_DisplayString(0, 0, __FI_Big, "                    ");
 			GLCD_DisplayString(1, 0, __FI_Big, "     Main Menu      ");
-			GLCD_DisplayString(9, 0, __FI_Small, " PUSH TO SELECT ");
+			GLCD_DisplayString(2, 0, __FI_Big, "                    ");
+			GLCD_DisplayString(25, 0, __FI_Small, "                                                     ");
+			GLCD_DisplayString(26, 0, __FI_Small, "      Browse options with joystick: UP and DOWN      ");
+			GLCD_DisplayString(27, 0, __FI_Small, "                                                     ");
+			GLCD_DisplayString(28, 0, __FI_Small, "                   PUSH TO SELECT                    ");
+			GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 		#endif
-		
-		if (select = 1){
-			#define __USE_LCD
+	for (;;) {
+		if (select == 1){
+			#ifdef __USE_LCD
 				GLCD_SetBackColor(White);
-				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery   <- ");
+				GLCD_SetTextColor(Magenta);
+				GLCD_DisplayString(4, 0, __FI_Big, "  Photo Gallery <-  ");
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player         ");
-				GLCD_DisplayString(7, 0, __FI_Big, " Game               ");
+				GLCD_DisplayString(5, 0, __FI_Big, "  MP3 Player        ");
+				GLCD_DisplayString(6, 0, __FI_Big, "  Games             ");
 			#endif
-		} else if (select = 2) {
-			#define __USE_LCD
+		} else if (select == 2) {
+			#ifdef __USE_LCD
 				GLCD_SetBackColor(White);
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery      ");
-				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player      <- ");
+				GLCD_DisplayString(4, 0, __FI_Big, "  Photo Gallery     ");
+				GLCD_SetTextColor(Magenta);
+				GLCD_DisplayString(5, 0, __FI_Big, "  MP3 Player    <-  ");
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(7, 0, __FI_Big, " Game               ");
+				GLCD_DisplayString(6, 0, __FI_Big, "  Games             ");
 			#endif
 		} else {
-			#define __USE_LCD
+			#ifdef __USE_LCD
 				GLCD_SetBackColor(White);
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery      ");
-				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player         ");
-				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(7, 0, __FI_Big, " Game            <- ");
+				GLCD_DisplayString(4, 0, __FI_Big, "  Photo Gallery     ");
+				GLCD_DisplayString(5, 0, __FI_Big, "  MP3 Player        ");
+				GLCD_SetTextColor(Magenta);
+				GLCD_DisplayString(6, 0, __FI_Big, "  Games         <-  ");
 			#endif
 		}
 		
@@ -150,9 +175,9 @@ void mainMenu (void const *argument) {
 				break;
 			case KBD_SELECT :
 				// Select memu option --> signal specified option/thread to run
-				if (select = 1) {
+				if (select == 1) {
 					osSignalSet(tid_photoGalleryMenu, signalGalleryMenu);
-				} else if (select = 2) {
+				} else if (select == 2) {
 					osSignalSet(tid_mp3Menu, signalMp3Menu);
 				} else {
 					osSignalSet(tid_gameMenu, signalGameMenu);
@@ -160,10 +185,11 @@ void mainMenu (void const *argument) {
 				break;
 		}
 		
-		osSignalWait(signalMenu, osWaitForever);					// Suspend main menu until it is signaled to run again
+		// osSignalWait(signalMenu, osWaitForever);					// Suspend main menu until it is signaled to run again
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
+
 
 
 /* ---------------------------------------------- Photo Gallery ---------------------------------------------- */
@@ -171,7 +197,7 @@ void photoGalleryMenu (void const *argument) {
 	for (;;) {
 		osSignalWait(signalGalleryMenu, osWaitForever);				// Photo gallery menu waits until it is signaled to run
 		delay(15000000);
-		osSignalWait(signalGalleryMenu, osWaitForever);				// Suspend photo gallery menu until it is signaled to run again
+		// osSignalWait(signalGalleryMenu, osWaitForever);				// Suspend photo gallery menu until it is signaled to run again
 	}
 }
 
@@ -180,7 +206,7 @@ void photoGallery (void const *argument) {
 	for (;;) {
 		osSignalWait(signalGallery, osWaitForever);					// Photo gallery waits until it is signaled to run
 		delay(15000000);
-		osSignalWait(signalGallery, osWaitForever);					// Suspend photo gallery until it is signaled to run again
+		// osSignalWait(signalGallery, osWaitForever);					// Suspend photo gallery until it is signaled to run again
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
@@ -191,7 +217,7 @@ void mp3Menu (void const *argument) {
 	for(;;){
 		osSignalWait(signalMp3Menu, osWaitForever);					// MP3 player waits until it is signaled to run
 		delay(15000000);
-		osSignalWait(signalMp3Menu, osWaitForever);					// Suspend mp3 player menu until it is signaled to run again
+		// osSignalWait(signalMp3Menu, osWaitForever);					// Suspend mp3 player menu until it is signaled to run again
 	}
 }
 		
@@ -205,12 +231,12 @@ void mp3 (void const *argument) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
-/* ----------------------------------------------- Game: Pong ------------------------------------------------ */
+/* -------------------------------------------------- Game --------------------------------------------------- */
 void gameMenu (void const *argument) {
 	for(;;){
 		osSignalWait(signalGameMenu, osWaitForever);				// Game waits until it is signaled to run
 		delay(15000000);
-		osSignalWait(signalGameMenu, osWaitForever);				// Suspend game menu until it is signaled to run again
+		// osSignalWait(signalGameMenu, osWaitForever);				// Suspend game menu until it is signaled to run again
 	}
 }
 
@@ -218,7 +244,7 @@ void gameMenu (void const *argument) {
 void game1 (void const *argument) {
 	for(;;){
 		osSignalWait(signalGame1, osWaitForever);					// Game waits until it is signaled to run
-    	delay(15000000);
+    delay(15000000);
 	}
 }
 
@@ -226,7 +252,7 @@ void game1 (void const *argument) {
 void game2 (void const *argument) {
 	for(;;){
 		osSignalWait(signalGame2, osWaitForever);					// Game waits until it is signaled to run
-    	delay(15000000);
+    delay(15000000);
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
