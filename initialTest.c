@@ -6,18 +6,13 @@
 #include <string.h>
 #include <math.h>
 #include "LPC17xx.h"
-#include "Board_ADC.h" 
 #include "KBD.h"
 #include "GLCD.h"
 #include "LED.h"
-#include "games.h"
-// Images for photo gallery
-#include "sphere.c"
-#include "rubixcube.c"
-#include "canadadry.c"
 
-#define __FI        1
-#define __USE_LCD   0							/* Uncomment to use the LCD */
+#define __FI_Big_Big	1
+#define __FI_Big_Small	0
+#define __USE_LCD   	0						/* Uncomment to use the LCD */
 
 
 /* -------------------------------------- Thread defintion and creation -------------------------------------- */
@@ -61,7 +56,7 @@ int Init_Thread (void) {
 	tid_gameMenu = osThreadCreate (osThread(gameMenu), NULL);
 	tid_game1 = osThreadCreate (osThread(game1), NULL);
 	tid_game2 = osThreadCreate (osThread(game2), NULL);
-	if(!tid_Thread) return(-1);
+	if(!tid_mainMenu) return(-1);
 	return(0);
 }
 /* ----------------------------------------------------------------------------------------------------------- */
@@ -94,7 +89,6 @@ void delay (volatile unsigned int count) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
-/* ------------------------------------------------ Main Menu ------------------------------------------------ */
 void mainMenu (void const *argument) {
 	for (;;) {
 		select = 1;
@@ -103,37 +97,38 @@ void mainMenu (void const *argument) {
 			GLCD_Init();											// Initialize graphical LCD (if enabled)
 			GLCD_Clear(White);										// Clear graphical LCD display
 			GLCD_SetBackColor(Blue);
-			GLCD_SetTextColor(Yellow);
-			GLCD_DisplayString(0, 0, __FI, "    Media Center    ");
 			GLCD_SetTextColor(White);
-			GLCD_DisplayString(1, 0, __FI, "     Main Menu      ");
-			GLCD_SetBackColor(White);
+			GLCD_DisplayString(1, 0, __FI_Big, "     Main Menu      ");
+			GLCD_DisplayString(9, 0, __FI_Small, " PUSH TO SELECT ");
 		#endif
 		
 		if (select = 1){
 			#define __USE_LCD
+				GLCD_SetBackColor(White);
 				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(4, 0, __FI, " Photo Gallery");
+				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery   <- ");
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(6, 0, __FI, " MP3 Player");
-				GLCD_DisplayString(8, 0, __FI, " Pong");
+				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player         ");
+				GLCD_DisplayString(7, 0, __FI_Big, " Game               ");
 			#endif
 		} else if (select = 2) {
 			#define __USE_LCD
+				GLCD_SetBackColor(White);
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(4, 0, __FI, " Photo Gallery");
+				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery      ");
 				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(6, 0, __FI, " MP3 Player");
+				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player      <- ");
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(8, 0, __FI, " Pong");
+				GLCD_DisplayString(7, 0, __FI_Big, " Game               ");
 			#endif
 		} else {
 			#define __USE_LCD
+				GLCD_SetBackColor(White);
 				GLCD_SetTextColor(Black);
-				GLCD_DisplayString(4, 0, __FI, " Photo Gallery");
-				GLCD_DisplayString(6, 0, __FI, " MP3 Player");
+				GLCD_DisplayString(3, 0, __FI_Big, " Photo Gallery      ");
+				GLCD_DisplayString(5, 0, __FI_Big, " MP3 Player         ");
 				GLCD_SetTextColor(Red);
-				GLCD_DisplayString(8, 0, __FI, " Pong");
+				GLCD_DisplayString(7, 0, __FI_Big, " Game            <- ");
 			#endif
 		}
 		
@@ -223,7 +218,7 @@ void gameMenu (void const *argument) {
 void game1 (void const *argument) {
 	for(;;){
 		osSignalWait(signalGame1, osWaitForever);					// Game waits until it is signaled to run
-    delay(15000000);
+    	delay(15000000);
 	}
 }
 
@@ -231,7 +226,7 @@ void game1 (void const *argument) {
 void game2 (void const *argument) {
 	for(;;){
 		osSignalWait(signalGame2, osWaitForever);					// Game waits until it is signaled to run
-    delay(15000000);
+    	delay(15000000);
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
