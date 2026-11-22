@@ -49,8 +49,6 @@ int TOP_GATE = 60;
 int BOTTOM_GATE = 140;
 
 int SPEED = 2;
-int PAUSE = 30;
-volatile int pause_cnt;
 
 // Positive: move right or down
 // Negative: move left or up
@@ -153,6 +151,14 @@ void drawPaddle (void) {
 
 
 /* ------------------------------------------------ Draw ball ------------------------------------------------ */
+void drawBall (void) {
+	GLCD_SetTextColor(Yellow);
+	for (y = ball_y - BALL_SIZE ; y <= ball_y + BALL_SIZE ; y++) {
+		for (x = ball_x - BALL_SIZE ; x <= ball_x + BALL_SIZE ; x++) {
+			GLCD_PutPixel(x, y);
+		}
+	}
+}
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
@@ -186,11 +192,47 @@ void player2 (void) {
 
 
 /* ----------------------------------------- Ball collision/movement ----------------------------------------- */
+void ballMovement (void) {
+	ball_x = ball_x + dx;	// Update ball movement in x direction
+	ball_y = ball_y + dy;	// Update ball movement in y direction
+	
+	// Ball collision with top wall
+	if (ball_y - BALL_SIZE <= TOP_WALL_y2) {
+		dy = SPEED;
+	}
+	// Ball collision with bottom wall
+	if (ball_y + BALL_SIZE >= BOTTOM_WALL_y1) {
+		dy = -SPEED;
+	}
+	// Ball collision with left wall
+	if (ball_x - BALL_SIZE <= LEFT_WALL_x2) {
+		dx = SPEED;
+	}
+	// Ball collision with right wall
+	if (ball_x + BALL_SIZE >= RIGHT_WALL_x1) {
+		dx = -SPEED;
+	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* --------------------------------------------- Goal detection ---------------------------------------------- */
+void goal (void) {
+	// Ball collision with left wall
+	if (ball_x - BALL_SIZE <= LEFT_WALL_x2) {
+		dx = SPEED;
+	}
+	// Ball collision with right wall
+	if (ball_x + BALL_SIZE >= RIGHT_WALL_x1) {
+		dx = -SPEED;
+	}
+}
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
 /* ------------------------------------- Reset ball and paddle positions ------------------------------------- */
 void reset (void) {
+	delay(5000);	// Pause before resetting
 	ball_x = 160;	// Reset ball position in x direction
 	ball_y = 100;	// Reset ball position in y direction
 	p1_y = 100;		// Reset player 1 position
@@ -218,9 +260,10 @@ void pongMain (void) {
 	while(1){
 		KBDval = get_button();
 
+		drawPaddle();
+		drawBall();
 		player1(KBDval);
 		player2();
-		drawPaddle();
 		
 		if (KBDval == KBD_LEFT) {
 			break;
