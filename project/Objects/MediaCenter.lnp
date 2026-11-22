@@ -1,0 +1,18 @@
+--cpu Cortex-M3
+".\objects\glcd_spi_lpc1700.o"
+".\objects\kbd.o"
+".\objects\sphere.o"
+".\objects\rubixcube.o"
+".\objects\canadadry.o"
+".\objects\albumcover.o"
+".\objects\mediacenter.o"
+".\objects\main.o"
+".\objects\pong.o"
+"C:\Users\ECBME\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\RTOS\RTX\LIB\ARM\RTX_CM3.lib"
+".\objects\rtx_conf_cm.o"
+".\objects\startup_lpc17xx_1.o"
+".\objects\system_lpc17xx_1.o"
+--library_type=microlib --strict --scatter ".\Objects\MediaCenter.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\MediaCenter.map" -o .\Objects\MediaCenter.axf
