@@ -37,7 +37,6 @@ int goBack;														// Variable to exit back to main menu (user must press 
 int select;														// Variable to track indices
 
 extern int USBmain (void);
-extern void pongLogic (void);
 
 /* ------------------------------------------------ Functions ------------------------------------------------ */
 // Create delay
@@ -216,7 +215,7 @@ void gameMenu (void) {
 			case KBD_SELECT :
 				if (select == 1) {
 					// Run pong
-					pongLogic();
+					pongMain();
 				} else {
 					// Run tic tac toe
 				}

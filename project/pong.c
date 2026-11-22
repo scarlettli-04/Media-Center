@@ -13,16 +13,18 @@
 #define __FI_Big			1
 #define __FI_Small		0
 
+extern void delay (volatile unsigned int count);
+
 int KBDval;
 int x, y;
 
 /* ---------------------------------------------- Game constants --------------------------------------------- */
 // Dynamic elements
-int BALL_SIZE = 2;		// HALF ball size
-int PADDLE_H = 30;		// HALF paddle height
+int BALL_SIZE = 5;		// HALF ball size
+int PADDLE_H = 20;		// HALF paddle height
 int PADDLE_W = 10;		// Paddle width
 int P1_X = 30;				// left edge of paddle 1
-int P2_X = 290; 			// left edge of paddle 2
+int P2_X = 280; 			// left edge of paddle 2
 
 // Border dimensions: Top and bottom wall length
 int WALL_LENGTH_x1 = 10;
@@ -56,10 +58,10 @@ volatile int dx = 2;
 volatile int dy = 2;
 
 volatile int ball_x = 160;	// Track ball movement in x direction: initial position in the middle of board
-volatile int ball_y = 120;	// Track ball movement in y direction: initial position in the middle of board
+volatile int ball_y = 100;	// Track ball movement in y direction: initial position in the middle of board
 
-volatile int p1_y = 120;		// Track player 1 movement based on joystick: initial position in the middle of board
-volatile int p2_y = 120;		// Track player 2 movement (auto controlled based on balls movement): initial position in the middle of board
+volatile int p1_y = 100;		// Track player 1 movement based on joystick: initial position in the middle of board
+volatile int p2_y = 100;		// Track player 2 movement (auto controlled based on balls movement): initial position in the middle of board
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
@@ -108,11 +110,98 @@ void drawBorder (void) {
 
 /* -------------------------------------------- Draw middle line --------------------------------------------- */
 void drawLine (void) {
-	
+	GLCD_SetTextColor(Black);
+	for (x = 159 ; x <= 161 ; x++) {
+		for (y = 24 ; y <= 41 ; y++) {
+			GLCD_PutPixel(x, y);
+		}
+		for (y = 58 ; y <= 75 ; y++) {
+			GLCD_PutPixel(x, y);
+		}
+		for (y = 92 ; y <= 109 ; y++) {
+			GLCD_PutPixel(x, y);
+		}
+		for (y = 126 ; y <= 143 ; y++) {
+			GLCD_PutPixel(x, y);
+		}
+		for (y = 160 ; y <= 177 ; y++) {
+			GLCD_PutPixel(x, y);
+		}
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
+/* ---------------------------------------------- Draw paddles ----------------------------------------------- */
+void drawPaddle (void) {
+	// Draw paddle 1
+	GLCD_SetTextColor(Blue);
+	for (y = p1_y - PADDLE_H ; y <= p1_y + PADDLE_H ; y++) {
+		for (x = P1_X ; x <= P1_X + PADDLE_W ; x++) {
+			GLCD_PutPixel(x, y);
+		}
+	}
+	// Draw paddle 2
+	GLCD_SetTextColor(Magenta);
+	for (y = p2_y - PADDLE_H ; y <= p2_y + PADDLE_H ; y++) {
+		for (x = P2_X ; x <= P2_X + PADDLE_W ; x++) {
+			GLCD_PutPixel(x, y);
+		}
+	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* ------------------------------------------------ Draw ball ------------------------------------------------ */
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* -------------------------------------------- Player 1 movement -------------------------------------------- */
+void player1 (int KBDval) {
+	// Move paddle up
+	if ((KBDval == KBD_UP) && ((p1_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
+		p1_y = p1_y - SPEED;
+	}
+	// Move paddle down
+	if ((KBDval == KBD_DOWN) && ((p1_y + PADDLE_H + SPEED) <= BOTTOM_WALL_y1)) {
+		p1_y = p1_y + SPEED;
+	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* -------------------------------------------- Player 2 movement -------------------------------------------- */
+void player2 (void) {
+	// Note: movement is based on the balls movement up or down
+	// Move paddle up
+	if ((dx == -SPEED) && ((p2_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
+		p2_y = p2_y - SPEED;
+	}
+	// Move paddle down
+	if ((dx == SPEED) && ((p2_y + PADDLE_H + SPEED) <= BOTTOM_WALL_y1)) {
+		p2_y = p2_y + SPEED;
+	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* ----------------------------------------- Ball collision/movement ----------------------------------------- */
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* ------------------------------------- Reset ball and paddle positions ------------------------------------- */
+void reset (void) {
+	ball_x = 160;	// Reset ball position in x direction
+	ball_y = 100;	// Reset ball position in y direction
+	p1_y = 100;		// Reset player 1 position
+	p2_y = 100;		// Reset player 2 position
+	dx = SPEED;		// Reset ball movement in x direction
+	dy = SPEED;		// Reset ball movement in y direction
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* ---------------------------------------------- Main function ---------------------------------------------- */
 void pongMain (void) {
 	GLCD_Clear(Green);											// Background colour
 	GLCD_SetBackColor(Black);
@@ -122,42 +211,20 @@ void pongMain (void) {
 	GLCD_DisplayString(27, 0, __FI_Small, "             Control paddle: UP and DOWN             ");
 	GLCD_DisplayString(28, 0, __FI_Small, "          LEFT to go back to game selection          ");
 	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
+
+	drawBorder();
+	drawLine();
 	
 	while(1){
 		KBDval = get_button();
 
-		void drawBorder();
-		
-		/* ------------------------------------------- Player 1 (left) ------------------------------------------- */
-		// Move paddle up
-		if ((KBDval == KBD_UP) && ((p1_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
-			p1_y = p1_y - SPEED;
-		}
-		// Move paddle down
-		if ((KBDval == KBD_DOWN) && ((p1_y + PADDLE_H + SPEED) >= BOTTOM_WALL_y1)) {
-			p1_y = p1_y + SPEED;
-		}
-		/* ------------------------------------------------------------------------------------------------------- */
-		
-		/* ------------------------------------------- Player 2 (right) ------------------------------------------ */
-		// Note: movement is based on the balls movement up or down
-		// Move paddle up
-		if ((dx == -SPEED) && ((p1_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
-			p2_y = p2_y - SPEED;
-		}
-		// Move paddle down
-		if ((dx == SPEED) && ((p1_y + PADDLE_H + SPEED) >= BOTTOM_WALL_y1)) {
-			p1_y = p1_y + SPEED;
-		}
-		/* ------------------------------------------------------------------------------------------------------- */
+		player1(KBDval);
+		player2();
+		drawPaddle();
 		
 		if (KBDval == KBD_LEFT) {
-			GLCD_Clear(Black);
-			GLCD_SetBackColor(Black);
-			GLCD_SetTextColor(White);
-			GLCD_DisplayString(4, 0, __FI_Big, "     GAME OVER      ");
-			GLCD_Clear(White);
 			break;
 		}
 	}
 }
+/* ----------------------------------------------------------------------------------------------------------- */
