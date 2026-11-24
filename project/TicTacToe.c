@@ -8,6 +8,10 @@
 #include "GLCD.h"
 #include "KBD.h"
 
+// Images for symbols and cursor
+#include "Cursor.c"
+#include "X.c"
+
 #define __FI_Big			1
 #define __FI_Small		0
 
@@ -16,20 +20,20 @@ int x, y;
 
 /* ---------------------------------------------- Game constants --------------------------------------------- */
 // Veritcal lines
-int vLine_y1 = 8;
-int vLine_y2 = 188;
-int vLine1_x1 = 129;
-int vLine1_x2 = 131;
-int vLine2_x1 = 191;
+int vLine_y1 = 11;
+int vLine_y2 = 197;
+int vLine1_x1 = 127;
+int vLine1_x2 = 130;
+int vLine2_x1 = 190;
 int vLine2_x2 = 193;
 
 // Horizontal lines
-int hLine_x1 = 70;
-int hLine_x2 = 250;
-int hLine1_y1 = 69;
-int hLine1_y2 = 71;
-int hLine2_y1 = 131;
-int hLine2_y2 = 133;
+int hLine_x1 = 67;
+int hLine_x2 = 253;
+int hLine1_y1 = 71;
+int hLine1_y2 = 74;
+int hLine2_y1 = 134;
+int hLine2_y2 = 137;
 
 char board[3][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}};     // 3x3 array to store position
 int cursorRow = 0;
@@ -73,9 +77,13 @@ void drawBoard (void) {
 
 /* ---------------------------------------------- Draw position ---------------------------------------------- */
 void drawPosition (void) {
-    // Highlight the position on the board based on the current selection
-    GLCD_SetTextColor(Red);
+    // Put cursor in the position on the board based on the current selection
+    int xPos, yPos;
 
+    xPos = 67 + (cursorCol * 63);
+    yPos = 11 + (cursorRow * 63);
+
+    GLCD_Bitmap(xPos, yPos, CURSOR_WIDTH, CURSOR_HEIGHT, (unsigned char*)CURSOR_PIXEL_DATA);
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -83,21 +91,17 @@ void drawPosition (void) {
 /* ----------------------------------------------- Draw symbol ----------------------------------------------- */
 void drawSymbol (void) {
     // Draw the symbol (X or O) at the current position
-    int row, col;
     int xPos, yPos;
 
-    for (row = 0; row < 3; row++) {
-        for (col = 0; col < 3; col++) {
-
-            xPos = 85 + (col * 61);
-            yPos = 25 + (row * 62);
+    for (y = 0; y < 3; y++) {
+        for (x = 0; x < 3; x++) {
+            xPos = 67 + (cursorCol * 63);
+            yPos = 11 + (cursorRow * 63);
 
             if (board[row][col] == 'X') {
-                GLCD_SetTextColor(Blue);
-                // GLCD_DisplayChar(yPos / 16, xPos / 8, __FI_Big, 'X');
+                GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
             } else if (board[row][col] == 'O') {
-                GLCD_SetTextColor(Red);
-                // GLCD_DisplayChar(yPos / 16, xPos / 8, __FI_Big, 'O');
+                GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
             }
         }
     }
