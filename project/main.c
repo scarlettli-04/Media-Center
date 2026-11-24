@@ -1,5 +1,5 @@
 #define osObjectsPublic                     // define objects in main module
-#include "osObjects.h"                      // RTOS object definitions
+// #include "osObjects.h"                      // RTOS object definitions
 
 #include "GLCD.h"
 // #include "LED.h"
@@ -65,7 +65,7 @@ int main (void) {
 					photoGallery();
 				} else if (select == 2) {
 					// Running MP3 player
-					// MP3player();
+					MP3player();
 				} else {
 					// Run game selection menu
 					gameMenu();

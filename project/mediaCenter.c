@@ -1,10 +1,11 @@
 #define osObjectsPublic
-#include "osObjects.h"
-#include "cmsis_os.h"
+// #include "osObjects.h"
+// #include "cmsis_os.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include "type.h"
 #include "LPC17xx.h"
 #include "KBD.h"
 #include "GLCD.h"
@@ -12,8 +13,12 @@
 #include "sphere.c"
 #include "rubixcube.c"
 #include "canadadry.c"
-// Game files
-#include "pong.h"
+// Audio files
+#include "usb.h"
+#include "usbcfg.h"
+#include "usbhw.h"
+#include "usbcore.h"
+#include "usbaudio.h"
 
 #define __FI_Big			1
 #define __FI_Small		0
@@ -36,7 +41,8 @@ int loopExit;													// Variable to exit loop from switch case
 int goBack;														// Variable to exit back to main menu (user must press 2x)
 int select;														// Variable to track indices
 
-extern int USBmain (void);
+extern int audioMain (void);
+extern void pongMain (void);
 
 /* ------------------------------------------------ Functions ------------------------------------------------ */
 // Create delay
@@ -143,18 +149,28 @@ void photoGallery (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
-///* ----------------------------------------------- MP3 player ------------------------------------------------ */
-//void MP3player (void) {
-//	GLCD_Clear(Purple);											// Clear graphical LCD display
-//	GLCD_SetBackColor(Purple);
-//	GLCD_SetTextColor(White);
-//	GLCD_DisplayString(27, 0, __FI_Small, "                                                     ");
-//	GLCD_DisplayString(28, 0, __FI_Small, "           LEFT to exit back to main menu            ");
-//	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
-//	
-//	// USBmain();
-//}
-///* ----------------------------------------------------------------------------------------------------------- */
+/* ----------------------------------------------- MP3 player ------------------------------------------------ */
+void MP3player (void) {
+	GLCD_Clear(Purple);											// Clear graphical LCD display
+	GLCD_SetBackColor(Purple);
+	GLCD_SetTextColor(White);
+	GLCD_DisplayString(27, 0, __FI_Small, "                                                     ");
+	GLCD_DisplayString(28, 0, __FI_Small, "           LEFT to exit back to main menu            ");
+	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
+	
+	audioMain();
+	
+//	while(1) {
+//		joystick = get_button();
+//		
+//		if (joystick == KBD_LEFT) {
+//			USB_Connect(FALSE);		// Disconnect USB
+//			NVIC_SystemReset();
+//			break;
+//		}
+//	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
 
 
 /* ------------------------------------ Game menu, pong, and tic tac toe ------------------------------------- */

@@ -14,7 +14,7 @@
  * Copyright (c) 2009 Keil - An ARM Company. All rights reserved.
  *---------------------------------------------------------------------------*/
 
-#include "LPC17xx.h"                        	/* LPC17xx definitions */
+#include "LPC17xx.h"                        /* LPC17xx definitions */
 #include "type.h"
 
 #include "usb.h"
@@ -23,14 +23,13 @@
 #include "usbcore.h"
 #include "usbaudio.h"
 
-#include "KBD.h"															 /* To read joystick value so USB can disconnect when user requests */
-#include "GLCD.h"
-#include "albumCover.c"												 /* Splash art for background */
+#include "KBD.h"
 
-extern  void SystemCoreClockUpdate(void);
-extern uint32_t SystemCoreClock;  
+extern  void SystemClockUpdate(void);
+extern uint32_t SystemFrequency;  
 uint8_t  Mute;                                 /* Mute State */
 uint32_t Volume;                               /* Volume Level */
+int KBDjoystick;
 
 #if USB_DMA
 uint32_t *InfoBuf = (uint32_t *)(DMA_BUF_ADR);
@@ -100,7 +99,7 @@ void TIMER0_IRQHandler(void)
     val = 0x8000;                           /* DAC Middle Point */
   }
 
-  LPC_DAC->CR = val & 0xFFC0;             	/* Set Speaker Output */
+  LPC_DAC->CR = val & 0xFFC0;             /* Set Speaker Output */
 
   if ((Tick++ & 0x03FF) == 0) {             /* On every 1024th Tick */
     get_potval();                           /* Get Potenciometer Value */
@@ -115,6 +114,14 @@ void TIMER0_IRQHandler(void)
   }
 
   LPC_TIM0->IR = 1;                         /* Clear Interrupt Flag */
+	
+	/* ----------------------------------------------- EDITED TO EXIT ------------------------------------------------ */
+	KBDjoystick = get_button();
+	if (KBDjoystick == KBD_LEFT) {
+		USB_Connect(FALSE);		// Disconnect USB
+		NVIC_SystemReset();		
+	}
+	/* ----------------------------------------------------------------------------------------------------------- */
 }
 
 
@@ -122,12 +129,12 @@ void TIMER0_IRQHandler(void)
 /*****************************************************************************
 **   Main Function  main()
 ******************************************************************************/
-int USBmain (void)
+int audioMain (void)
 {
   volatile uint32_t pclkdiv, pclk;
 
   /* SystemClockUpdate() updates the SystemFrequency variable */
-  SystemCoreClockUpdate();
+  SystemClockUpdate();
 
   LPC_PINCON->PINSEL1 &=~((0x03<<18)|(0x03<<20));  
   /* P0.25, A0.0, function 01, P0.26 AOUT, function 10 */
@@ -147,38 +154,26 @@ int USBmain (void)
   {
 	case 0x00:
 	default:
-	  pclk = SystemCoreClock/4;
+	  pclk = SystemFrequency/4;
 	break;
 	case 0x01:
-	  pclk = SystemCoreClock;
+	  pclk = SystemFrequency;
 	break; 
 	case 0x02:
-	  pclk = SystemCoreClock/2;
+	  pclk = SystemFrequency/2;
 	break; 
 	case 0x03:
-	  pclk = SystemCoreClock/8;
+	  pclk = SystemFrequency/8;
 	break;
   }
 
   LPC_TIM0->MR0 = pclk/DATA_FREQ - 1;	/* TC0 Match Value 0 */
-  LPC_TIM0->MCR = 3;									/* TCO Interrupt and Reset on MR0 */
-  LPC_TIM0->TCR = 1;									/* TC0 Enable */
+  LPC_TIM0->MCR = 3;					/* TCO Interrupt and Reset on MR0 */
+  LPC_TIM0->TCR = 1;					/* TC0 Enable */
   NVIC_EnableIRQ(TIMER0_IRQn);
 
-  USB_Init();													/* USB Initialization */
-  USB_Connect(TRUE);									/* USB Connect */
-
-  /********* The main Function is an endless loop ***********/ 
-//  while(1){
-//		int joystick = get_button();
-//		// GLCD_Bitmap(60, 0, ALBUM_WIDTH, ALBUM_HEIGHT, (unsigned char*)ALBUM_PIXEL_DATA);
-//		
-//		if (joystick == KBD_LEFT){
-//			USB_Connect(FALSE);
-//			GLCD_Clear(Purple);
-//			break;
-//		}
-//	}
+  USB_Init();				/* USB Initialization */
+  USB_Connect(TRUE);		/* USB Connect */
 }
 
 /******************************************************************************

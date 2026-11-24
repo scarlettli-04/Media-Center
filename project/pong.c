@@ -1,5 +1,5 @@
 #define osObjectsPublic                     // define objects in main module
-#include "osObjects.h"                      // RTOS object definitions
+// #include "osObjects.h"                      // RTOS object definitions
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,8 +12,6 @@
 
 #define __FI_Big			1
 #define __FI_Small		0
-
-extern void delay (volatile unsigned int count);
 
 int KBDval;
 int x, y;
@@ -48,18 +46,31 @@ int RIGHT_WALL_x2 = 310;
 int TOP_GATE = 60;
 int BOTTOM_GATE = 140;
 
-int SPEED = 2;
+int SPEED = 6;
 
 // Positive: move right or down
 // Negative: move left or up
-volatile int dx = 2;
-volatile int dy = 2;
+volatile int dx = 6;
+volatile int dy = 6;
 
 volatile int ball_x = 160;	// Track ball movement in x direction: initial position in the middle of board
 volatile int ball_y = 100;	// Track ball movement in y direction: initial position in the middle of board
+volatile int ball_x1 = 160;	// Track previous ball direction
+volatile int ball_y1 = 100;	// Track previous ball direction
 
 volatile int p1_y = 100;		// Track player 1 movement based on joystick: initial position in the middle of board
 volatile int p2_y = 100;		// Track player 2 movement (auto controlled based on balls movement): initial position in the middle of board
+
+volatile int erase_y1 = 0;	// Track y placement to erase paddle/ball position when movement occurs
+volatile int erase_y2 = 0;	// Track y placement to erase paddle/ball position when movement occurs
+//volatile int erase_x1 = 0;	// Track x placement to erase ball position when movement occurs
+//volatile int erase_x2 = 0;	// Track x placement to erase ball position when movement 
+
+volatile int gate = 0; 			// Track if ball enters gate
+
+// Track scores
+volatile int p1;
+volatile int p2;
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
@@ -106,23 +117,11 @@ void drawBorder (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
-/* -------------------------------------------- Draw middle line --------------------------------------------- */
-void drawLine (void) {
-	GLCD_SetTextColor(Black);
-	for (x = 159 ; x <= 161 ; x++) {
-		for (y = 24 ; y <= 41 ; y++) {
-			GLCD_PutPixel(x, y);
-		}
-		for (y = 58 ; y <= 75 ; y++) {
-			GLCD_PutPixel(x, y);
-		}
-		for (y = 92 ; y <= 109 ; y++) {
-			GLCD_PutPixel(x, y);
-		}
-		for (y = 126 ; y <= 143 ; y++) {
-			GLCD_PutPixel(x, y);
-		}
-		for (y = 160 ; y <= 177 ; y++) {
+/* ----------------------------------------------- Draw paddle ----------------------------------------------- */
+void drawPaddle (int player, int position) {
+	// Draw paddle
+	for (y = player - PADDLE_H ; y < player + PADDLE_H ; y++) {
+		for (x = position ; x < position + PADDLE_W ; x++) {
 			GLCD_PutPixel(x, y);
 		}
 	}
@@ -130,19 +129,22 @@ void drawLine (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
-/* ---------------------------------------------- Draw paddles ----------------------------------------------- */
-void drawPaddle (void) {
-	// Draw paddle 1
-	GLCD_SetTextColor(Blue);
-	for (y = p1_y - PADDLE_H ; y <= p1_y + PADDLE_H ; y++) {
-		for (x = P1_X ; x <= P1_X + PADDLE_W ; x++) {
+/* ---------------------------------------------- Erase paddle ----------------------------------------------- */
+void erasePaddleTop (int side) {
+	// Erase previous top placement (if joystick is moved down) ex. 0 -> 10
+	GLCD_SetTextColor(Green);
+	for (y = erase_y1 ; y <= erase_y2 ; y++) {
+		for (x = side ; x <= side + PADDLE_W ; x++) {
 			GLCD_PutPixel(x, y);
 		}
 	}
-	// Draw paddle 2
-	GLCD_SetTextColor(Magenta);
-	for (y = p2_y - PADDLE_H ; y <= p2_y + PADDLE_H ; y++) {
-		for (x = P2_X ; x <= P2_X + PADDLE_W ; x++) {
+}
+
+void erasePaddleBottom (int side) {
+	// Erase previous top placement (if joystick is moved up) ex. 10 -> 0
+	GLCD_SetTextColor(Green);
+	for (y = erase_y1 ; y >= erase_y2 ; y--) {
+		for (x = side ; x <= side + PADDLE_W ; x++) {
 			GLCD_PutPixel(x, y);
 		}
 	}
@@ -152,7 +154,6 @@ void drawPaddle (void) {
 
 /* ------------------------------------------------ Draw ball ------------------------------------------------ */
 void drawBall (void) {
-	GLCD_SetTextColor(Yellow);
 	for (y = ball_y - BALL_SIZE ; y <= ball_y + BALL_SIZE ; y++) {
 		for (x = ball_x - BALL_SIZE ; x <= ball_x + BALL_SIZE ; x++) {
 			GLCD_PutPixel(x, y);
@@ -162,15 +163,64 @@ void drawBall (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
+///* ------------------------------------------------ Erase ball ----------------------------------------------- */
+//void eraseBallTop (void) {
+//	// Erase previous top placement ex. 0 -> 10
+//	GLCD_SetTextColor(Green);
+//	for (y = erase_y1 ; y <= erase_y2 ; y++) {
+//		for (x = ball_x - BALL_SIZE ; x <= ball_x + BALL_SIZE ; x++) {
+//			GLCD_PutPixel(x, y);
+//		}
+//	}
+//}
+
+//void eraseBallBottom (void) {
+//	// Erase previous top placement ex. 10 -> 0
+//	GLCD_SetTextColor(Green);
+//	for (y = erase_y1 ; y >= erase_y2 ; y--) {
+//		for (x = ball_x - BALL_SIZE ; x <= ball_x + BALL_SIZE ; x++) {
+//			GLCD_PutPixel(x, y);
+//		}
+//	}
+//}
+
+//void eraseBallLeft (void) {
+//	// Erase previous left placement ex. 0 -> 10
+//	GLCD_SetTextColor(Green);
+//	for (x = erase_x1 ; x <= erase_x2 ; x++) {
+//		for (y = ball_y - BALL_SIZE ; y <= ball_y + BALL_SIZE ; y++) {
+//			GLCD_PutPixel(x, y);
+//		}
+//	}
+//}
+
+//void eraseBallRight (void) {
+//	// Erase previous right placement ex. 10 -> 0
+//	GLCD_SetTextColor(Green);
+//	for (x = erase_x1 ; y >= erase_x2 ; x--) {
+//		for (y = ball_y - BALL_SIZE ; y <= ball_y + BALL_SIZE ; y++) {
+//			GLCD_PutPixel(x, y);
+//		}
+//	}
+//}
+///* ----------------------------------------------------------------------------------------------------------- */
+
+
 /* -------------------------------------------- Player 1 movement -------------------------------------------- */
 void player1 (int KBDval) {
 	// Move paddle up
 	if ((KBDval == KBD_UP) && ((p1_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
+		erase_y1 = p1_y + PADDLE_H; 		// Bottom of paddle
 		p1_y = p1_y - SPEED;
+		erase_y2 = p1_y + PADDLE_H;			// Updated bottom of paddle
+		erasePaddleBottom(P1_X);
 	}
 	// Move paddle down
 	if ((KBDval == KBD_DOWN) && ((p1_y + PADDLE_H + SPEED) <= BOTTOM_WALL_y1)) {
+		erase_y1 = p1_y - PADDLE_H; 		// Top of paddle
 		p1_y = p1_y + SPEED;
+		erase_y2 = p1_y - PADDLE_H;			// Updated top of paddle
+		erasePaddleTop(P1_X);
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
@@ -180,65 +230,113 @@ void player1 (int KBDval) {
 void player2 (void) {
 	// Note: movement is based on the balls movement up or down
 	// Move paddle up
-	if ((dx == -SPEED) && ((p2_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
+	if ((dy == -SPEED) && ((p2_y - PADDLE_H - SPEED) >= TOP_WALL_y2)) {
+		erase_y1 = p2_y + PADDLE_H; 		// Bottom of paddle
 		p2_y = p2_y - SPEED;
+		erase_y2 = p2_y + PADDLE_H;			// Updated bottom of paddle
+		erasePaddleBottom(P2_X);
 	}
 	// Move paddle down
-	if ((dx == SPEED) && ((p2_y + PADDLE_H + SPEED) <= BOTTOM_WALL_y1)) {
+	if ((dy == SPEED) && ((p2_y + PADDLE_H + SPEED) <= BOTTOM_WALL_y1)) {
+		erase_y1 = p2_y - PADDLE_H; 		// Top of paddle
 		p2_y = p2_y + SPEED;
-	}
-}
-/* ----------------------------------------------------------------------------------------------------------- */
-
-
-/* ----------------------------------------- Ball collision/movement ----------------------------------------- */
-void ballMovement (void) {
-	ball_x = ball_x + dx;	// Update ball movement in x direction
-	ball_y = ball_y + dy;	// Update ball movement in y direction
-	
-	// Ball collision with top wall
-	if (ball_y - BALL_SIZE <= TOP_WALL_y2) {
-		dy = SPEED;
-	}
-	// Ball collision with bottom wall
-	if (ball_y + BALL_SIZE >= BOTTOM_WALL_y1) {
-		dy = -SPEED;
-	}
-	// Ball collision with left wall
-	if (ball_x - BALL_SIZE <= LEFT_WALL_x2) {
-		dx = SPEED;
-	}
-	// Ball collision with right wall
-	if (ball_x + BALL_SIZE >= RIGHT_WALL_x1) {
-		dx = -SPEED;
-	}
-}
-/* ----------------------------------------------------------------------------------------------------------- */
-
-
-/* --------------------------------------------- Goal detection ---------------------------------------------- */
-void goal (void) {
-	// Ball collision with left wall
-	if (ball_x - BALL_SIZE <= LEFT_WALL_x2) {
-		dx = SPEED;
-	}
-	// Ball collision with right wall
-	if (ball_x + BALL_SIZE >= RIGHT_WALL_x1) {
-		dx = -SPEED;
+		erase_y2 = p2_y - PADDLE_H;			// Updated top of paddle
+		erasePaddleTop(P2_X);
 	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
 /* ------------------------------------- Reset ball and paddle positions ------------------------------------- */
-void reset (void) {
-	delay(5000);	// Pause before resetting
+void resetGame (void) {
+	GLCD_Clear(Green);											// Background colour
+	GLCD_SetBackColor(Black);
+	GLCD_SetTextColor(White);
+	GLCD_DisplayString(25, 0, __FI_Small, "                                                     ");
+	GLCD_DisplayString(26, 0, __FI_Small, "                                                     ");		// Note: Score will go on this line
+	GLCD_DisplayString(27, 0, __FI_Small, "             Control paddle: UP and DOWN             ");
+	GLCD_DisplayString(28, 0, __FI_Small, "          LEFT to go back to game selection          ");
+	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
+	
 	ball_x = 160;	// Reset ball position in x direction
 	ball_y = 100;	// Reset ball position in y direction
 	p1_y = 100;		// Reset player 1 position
 	p2_y = 100;		// Reset player 2 position
 	dx = SPEED;		// Reset ball movement in x direction
 	dy = SPEED;		// Reset ball movement in y direction
+	
+	drawBorder();
+	
+	GLCD_SetTextColor(Yellow);
+	drawBall();
+	
+	GLCD_SetTextColor(Blue);
+	drawPaddle(p1_y, P1_X);
+	GLCD_SetTextColor(Magenta);
+	drawPaddle(p2_y, P2_X);
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
+/* ----------------------------------------- Ball collision/movement ----------------------------------------- */
+void ballMovement (void) {
+	ball_x = ball_x + dx;							// Update ball movement in x direction
+	ball_y = ball_y + dy;							// Update ball movement in y direction
+	if (ball_y - BALL_SIZE - SPEED <= TOP_WALL_y2) {
+		// Ball collision with top wall
+		dy = SPEED;
+	} else if (ball_y + BALL_SIZE + SPEED >= BOTTOM_WALL_y1) {
+		// Ball collision with bottom wall
+		dy = -SPEED;
+	}
+	// Check if ball goes through gate
+	/* 
+	TO DO: Gate detection does not work
+	*/
+	if ((ball_y - BALL_SIZE >= TOP_GATE) && (ball_y + BALL_SIZE <= BOTTOM_GATE)) {
+		if ((ball_x - BALL_SIZE <= LEFT_WALL_x2) || (ball_x + BALL_SIZE >= RIGHT_WALL_x1)) {
+			gate = 1;
+			resetGame();
+		}
+	} else {
+		gate = 0;
+	}
+	// If ball does not go through gate, it collides with wall
+	if (gate == 0) {
+		if (ball_x - BALL_SIZE - SPEED <= LEFT_WALL_x2) {
+			// Left wall collision
+			dx = SPEED;
+		} else if (ball_x + BALL_SIZE + SPEED >= RIGHT_WALL_x1) {
+			// Right wall collision
+			dx = -SPEED;
+		}
+	}
+	// Left paddle collision
+	if ((ball_x - BALL_SIZE <= P1_X + PADDLE_W) && (ball_x + BALL_SIZE >= P1_X) && (ball_y + BALL_SIZE >= p1_y - PADDLE_H) && (ball_y - BALL_SIZE <= p1_y + PADDLE_H)) {
+		if (ball_x >= P1_X + PADDLE_W) {
+			dx = SPEED; 	// Front of paddle hit
+		} else {
+			dx = -SPEED; 	// Back of paddle hit
+		}
+		if (ball_y < p1_y - PADDLE_H) {
+			dy = -SPEED; 	// Top paddle hit
+		} else if (ball_y > p1_y + PADDLE_H) {
+			dy = SPEED;		// Bottom paddle hit
+		}
+	}
+	// Right paddle collision
+	if ((ball_x - BALL_SIZE <= P2_X + PADDLE_W) && (ball_x + BALL_SIZE >= P2_X) && (ball_y + BALL_SIZE >= p2_y - PADDLE_H) && (ball_y - BALL_SIZE <= p2_y + PADDLE_H)) {
+		if (ball_x <= P2_X + PADDLE_W) {
+			dx = -SPEED; 	// Front of paddle hit
+		} else {
+			dx = SPEED; 	// Back of paddle hit
+		}
+		if (ball_y < p2_y - PADDLE_H) {
+			dy = -SPEED; 	// Top paddle hit
+		} else if (ball_y > p2_y + PADDLE_H) {
+			dy = SPEED;		// Bottom paddle hit
+		}
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -253,16 +351,30 @@ void pongMain (void) {
 	GLCD_DisplayString(27, 0, __FI_Small, "             Control paddle: UP and DOWN             ");
 	GLCD_DisplayString(28, 0, __FI_Small, "          LEFT to go back to game selection          ");
 	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
-
+	
+	p1 = 0;
+	p2 = 0;
+	
 	drawBorder();
-	drawLine();
+	
+	GLCD_SetTextColor(Yellow);
+	drawBall();
 	
 	while(1){
 		KBDval = get_button();
-
-		drawPaddle();
+		
+		GLCD_SetTextColor(Green);
 		drawBall();
+		
+		ballMovement();
+		GLCD_SetTextColor(Yellow);
+		drawBall();
+		
+		GLCD_SetTextColor(Blue);
+		drawPaddle(p1_y, P1_X);
 		player1(KBDval);
+		GLCD_SetTextColor(Magenta);
+		drawPaddle(p2_y, P2_X);
 		player2();
 		
 		if (KBDval == KBD_LEFT) {
