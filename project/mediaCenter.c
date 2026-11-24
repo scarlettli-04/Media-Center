@@ -10,9 +10,12 @@
 #include "KBD.h"
 #include "GLCD.h"
 // Images for photo gallery
-#include "sphere.c"
-#include "rubixcube.c"
-#include "canadadry.c"
+// #include "sphere.c"
+// #include "rubixcube.c"
+// #include "canadadry.c"
+#include "chiikawa.c"
+#include "hachiware.c"
+#include "usagi.c"
 // Audio files
 #include "usb.h"
 #include "usbcfg.h"
@@ -22,6 +25,8 @@
 
 #define __FI_Big			1
 #define __FI_Small		0
+
+#define Pink           0x9e276d
 
 // Bitband addresses to LEDs
 #define ADDRESS(x) (*((volatile unsigned long *)(x)))
@@ -56,7 +61,7 @@ void delay (volatile unsigned int count) {
 
 /* ------------------------------------------------ Main menu ------------------------------------------------ */
 void mainMenu (int select) {
-	GLCD_SetBackColor(Purple);
+	GLCD_SetBackColor(Pink); 					// Background pink --> purple
 	GLCD_SetTextColor(White);
 	GLCD_DisplayString(0, 0, __FI_Big, "                    ");
 	GLCD_DisplayString(1, 0, __FI_Big, "     Main Menu      ");
@@ -114,11 +119,14 @@ void photoGallery (void) {
 		joystick = get_button();
 
 		if (select == 1){
-			GLCD_Bitmap(60, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+			//GLCD_Bitmap(60, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+			GLCD_Bitmap(60, 0, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
 		} else if (select == 2) {
-			GLCD_Bitmap(60, 0, RUBIXCUBE_WIDTH, RUBIXCUBE_HEIGHT, (unsigned char*)RUBIXCUBE_PIXEL_DATA);
+			// GLCD_Bitmap(60, 0, RUBIXCUBE_WIDTH, RUBIXCUBE_HEIGHT, (unsigned char*)RUBIXCUBE_PIXEL_DATA);
+			GLCD_Bitmap(60, 0, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
 		} else {
-			GLCD_Bitmap(60, 0, CANADADRY_WIDTH, CANADADRY_HEIGHT, (unsigned char*)CANADADRY_PIXEL_DATA);
+			// GLCD_Bitmap(60, 0, CANADADRY_WIDTH, CANADADRY_HEIGHT, (unsigned char*)CANADADRY_PIXEL_DATA);
+			GLCD_Bitmap(60, 0, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
 		}
 		
 		switch (joystick) {
@@ -151,7 +159,7 @@ void photoGallery (void) {
 
 /* ----------------------------------------------- MP3 player ------------------------------------------------ */
 void MP3player (void) {
-	GLCD_Clear(Purple);											// Clear graphical LCD display
+	GLCD_Clear(White);											// Clear graphical LCD display
 	GLCD_SetBackColor(Purple);
 	GLCD_SetTextColor(White);
 	GLCD_DisplayString(27, 0, __FI_Small, "                                                     ");
@@ -159,16 +167,6 @@ void MP3player (void) {
 	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 	
 	audioMain();
-	
-//	while(1) {
-//		joystick = get_button();
-//		
-//		if (joystick == KBD_LEFT) {
-//			USB_Connect(FALSE);		// Disconnect USB
-//			NVIC_SystemReset();
-//			break;
-//		}
-//	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
