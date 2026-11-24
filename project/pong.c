@@ -6,7 +6,6 @@
 #include <math.h>
 
 #include "GLCD.h"
-// #include "LED.h"
 #include "KBD.h"
 #include "mediaCenter.h"
 
@@ -421,7 +420,7 @@ void pongMain (void) {
 	GLCD_SetTextColor(Yellow);
 	drawBall();
 	
-	while(1){
+	while (1) {
 		KBDval = get_button();
 		
 		// GLCD_SetTextColor(Green);

@@ -232,6 +232,7 @@ void gameMenu (void) {
 					pongMain();
 				} else {
 					// Run tic tac toe
+					TicTacToe();
 				}
 				break;
 			case KBD_LEFT :
