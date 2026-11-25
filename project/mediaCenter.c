@@ -105,7 +105,7 @@ void photoGallery (void) {
 	goBack = 0;
 	select = 1; 														// Track image index
 	
-	GLCD_Clear(Purple);											// Clear graphical LCD display
+	GLCD_Clear(White);											// Clear graphical LCD display
 	GLCD_SetBackColor(Purple);
 	GLCD_SetTextColor(White);
 	GLCD_DisplayString(25, 0, __FI_Small, "                                                     ");
