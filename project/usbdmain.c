@@ -110,9 +110,10 @@ void TIMER0_IRQHandler(void)
       Volume = VolCur * PotVal;             /* Chained Volume Level */
     }
 
-    /* Update potentiometer bargraph */
+    /* ------------------------------------------------ BARGRAPH ------------------------------------------------- */
     GLCD_SetTextColor(Green);
     GLCD_Bargraph(144, 7*24, 176, 20, PotVal);
+    /* ----------------------------------------------------------------------------------------------------------- */
 
     val = VUM >> 20;                        /* Scale Accumulated Value */
     VUM = 0;                                /* Clear VUM */
