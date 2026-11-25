@@ -115,24 +115,20 @@ void photoGallery (void) {
 	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 	
 	while (loopExit){
-		// delay(1000);
 		joystick = get_button();
 
-		if (select == 1){
-			//GLCD_Bitmap(60, 0, SPHERE_WIDTH, SPHERE_HEIGHT, (unsigned char*)SPHERE_PIXEL_DATA);
+		if (select == 1) {
 			GLCD_Bitmap(60, 0, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
 		} else if (select == 2) {
-			// GLCD_Bitmap(60, 0, RUBIXCUBE_WIDTH, RUBIXCUBE_HEIGHT, (unsigned char*)RUBIXCUBE_PIXEL_DATA);
 			GLCD_Bitmap(60, 0, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
 		} else {
-			// GLCD_Bitmap(60, 0, CANADADRY_WIDTH, CANADADRY_HEIGHT, (unsigned char*)CANADADRY_PIXEL_DATA);
 			GLCD_Bitmap(60, 0, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
 		}
 		
 		switch (joystick) {
 			case KBD_UP :
 				// Go to previous index
-				if (select < 3){
+				if (select < 3) {
 					select++;
 				} else if (select == 3) {
 					select = 1;
@@ -140,7 +136,7 @@ void photoGallery (void) {
 				break;
 			case KBD_DOWN :
 				// Go to next index
-				if (select > 1){
+				if (select > 1) {
 					select--;
 				} else if (select == 1) {
 					select = 3;
@@ -193,7 +189,7 @@ void gameMenu (void) {
 		GLCD_DisplayString(28, 0, __FI_Small, "           LEFT to exit back to main menu            ");
 		GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 		
-		if (select == 1){
+		if (select == 1) {
 			GLCD_SetBackColor(White);
 			GLCD_SetTextColor(Black);
 			GLCD_DisplayString(4, 0, __FI_Big, " Single player:     ");
@@ -216,13 +212,13 @@ void gameMenu (void) {
 		switch (joystick){
 			case KBD_DOWN :
 				// Go down menu options
-				if (select < 2){
+				if (select < 2) {
 					select++;
 				}
 				break;
 			case KBD_UP :
 				// Go up menu options
-				if (select > 1){
+				if (select > 1) {
 					select--;
 				}
 				break;

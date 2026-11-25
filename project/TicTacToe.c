@@ -11,12 +11,14 @@
 // Images for symbols and cursor
 #include "Cursor.c"
 #include "X.c"
+#include "O.c"
 
 #define __FI_Big			1
 #define __FI_Small		0
 
 int KBDjoystick;
 int x, y;
+char text[20];
 
 /* ---------------------------------------------- Game constants --------------------------------------------- */
 // Veritcal lines
@@ -36,12 +38,11 @@ int hLine2_y1 = 134;
 int hLine2_y2 = 137;
 
 char board[3][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}};     // 3x3 array to store position
-int cursorRow = 0;
-int cursorCol = 0;
+int cursorRow = 1;      // Initial position in the middle of board
+int cursorCol = 1;      // Initial position in the middle of board
 
-char player = 'X';
+char player = 'O';      // Track current player (O plays first)
 int moves = 0;
-int gameOver = 0;
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
@@ -98,9 +99,9 @@ void drawSymbol (void) {
             xPos = 67 + (cursorCol * 63);
             yPos = 11 + (cursorRow * 63);
 
-            if (board[row][col] == 'X') {
+            if (board[y][x] == 'X') {
                 GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
-            } else if (board[row][col] == 'O') {
+            } else if (board[y][x] == 'O') {
                 GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
             }
         }
@@ -109,26 +110,131 @@ void drawSymbol (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
+/* ---------------------------------------------- Check for win ---------------------------------------------- */
+void checkWin (char currentPlayer) {
+    // Check rows, columns, and diagonals for a win condition
+    for (int i = 0; i < 3; i++) {
+        // Check rows
+        if (board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) {
+            return 1;
+        }
+        // Check columns
+        if (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer) {
+            return 1;
+        }
+    }
+    // Check diagonals
+    if (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) {
+        return 1;
+    }
+    if (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer) {
+        return 1;
+    }
+    return 0;
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
 /* ---------------------------------------------- Main function ---------------------------------------------- */
 void TicTacToe (void) {
+    int exitLoop = 1;
+
     GLCD_Clear(White);											// Clear graphical LCD display
     GLCD_SetBackColor(Purple);
     GLCD_SetTextColor(White);
     GLCD_DisplayString(25, 0, __FI_Small, "                                                     ");
-    GLCD_DisplayString(26, 0, __FI_Small, "             UP to go to previous image              ");     // Line will display player's turn
+    GLCD_DisplayString(26, 0, __FI_Small, "                                                     ");     // Line will display player's turn
     GLCD_DisplayString(27, 0, __FI_Small, "               PUSH to select position               ");
     GLCD_DisplayString(28, 0, __FI_Small, "        Move joystick off board to to go back        ");
     GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 
     drawBoard();
 
-    while (1) {
+    while (exitLoop) {
         KBDjoystick = get_button();
 
+        sprintf(text, "Player %c's turn", player); 		// Format text for print out
+        GLCD_DisplayString(26, 17, __FI_Small, text);
+
+        // Check joystick position to move cursor
+        switch (KBDjoystick) {
+            case KBD_LEFT :
+                // Move position to the left
+                if (cursorCol > 0) {
+                    cursorCol--;
+                } else {
+                    // If cursor is at the leftmost position, exit the game
+                    GLCD_Clear(White);
+                    exitLoop = 0;
+                }
+                break;
+            case KBD_RIGHT :
+                // Move position to the right
+                if (cursorCol < 2) {
+                    cursorCol++;
+                } else {
+                    // If cursor is at the rightmost position, exit the game
+                    GLCD_Clear(White);
+                    exitLoop = 0;
+                }
+                break;
+            case KBD_UP :
+                // Move position up
+                if (cursorRow > 0) {
+                    cursorRow--;
+                } else {
+                    // If cursor is at the topmost position, exit the game
+                    GLCD_Clear(White);
+                    exitLoop = 0;
+                }
+                break;
+            case KBD_DOWN :
+                // Move position down
+                if (cursorRow < 2) {
+                    cursorRow++;
+                } else {
+                    // If cursor is at the bottommost position, exit the game
+                    GLCD_Clear(White);
+                    exitLoop = 0;
+                }
+                break;
+        }
+
         drawPosition();
-        
-        if (KBDjoystick == KBD_LEFT) {
-            // Move position to the left
+
+        // Player selects position
+        if (KBDjoystick == KBD_SELECT) {
+            // Select the current position
+            if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')) {
+                board[cursorRow][cursorCol] = player;
+                drawSymbol();
+                player = 'X';  // Switch to player X after O plays
+                moves++;
+
+                // Check for win condition
+                if (checkWin(player)) {
+                    sprintf(text, "Player %c wins!", player); 		// Format text for print out
+                    exitLoop = 0;
+                } else if (moves == 9) {
+                    sprintf(text, "It's a draw!"); 		            // Format text for print out
+                    exitLoop = 0;
+                }
+            }
+        }
+    }
+
+    GLCD_Clear(Black);											// Clear graphical LCD display
+    GLCD_SetBackColor(Black);
+    GLCD_SetTextColor(White);
+	GLCD_DisplayString(3, 0, __FI_Big, "     GAME OVER      ");
+	GLCD_DisplayString(5, 2, __FI_Big, text);
+    GLCD_DisplayString(21, 0, __FI_Small, "       Move joystick to exit back to game menu       ");
+
+    // Wait for user to move joystick to exit back to game menu
+    while (1) {
+        KBDjoystick = get_button();
+        if ((KBDjoystick == KBD_SELECT) || (KBDjoystick == KBD_LEFT) || (KBDjoystick == KBD_RIGHT) || (KBDjoystick == KBD_UP) || (KBDjoystick == KBD_DOWN)) {
+            break;
         }
     }
 }

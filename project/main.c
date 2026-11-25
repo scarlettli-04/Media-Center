@@ -40,7 +40,6 @@ int main (void) {
 	GLCD_Clear(White);								// Clear graphical LCD display
 	
 	while (1) {
-		// delay(1000);
 		joystick = get_button();
 		
 		mainMenu(select);
