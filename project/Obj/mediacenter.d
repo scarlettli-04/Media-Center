@@ -11,9 +11,11 @@
 .\obj\mediacenter.o: KBD.h
 .\obj\mediacenter.o: C:\Users\ECBME\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.6.0\Device\Include\LPC17xx.H
 .\obj\mediacenter.o: GLCD.h
-.\obj\mediacenter.o: sphere.c
-.\obj\mediacenter.o: rubixcube.c
-.\obj\mediacenter.o: canadadry.c
+.\obj\mediacenter.o: chiikawa.c
+.\obj\mediacenter.o: hachiware.c
+.\obj\mediacenter.o: usagi.c
+.\obj\mediacenter.o: Snoopy.c
+.\obj\mediacenter.o: MP3Splash.c
 .\obj\mediacenter.o: usb.h
 .\obj\mediacenter.o: usbcfg.h
 .\obj\mediacenter.o: usbhw.h

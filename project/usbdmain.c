@@ -23,8 +23,8 @@
 #include "usbcore.h"
 #include "usbaudio.h"
 
-#include "KBD.h"
 #include "GLCD.h"
+#include "KBD.h"
 
 extern  void SystemClockUpdate(void);
 extern uint32_t SystemFrequency;  
@@ -100,7 +100,7 @@ void TIMER0_IRQHandler(void)
     val = 0x8000;                           /* DAC Middle Point */
   }
 
-  LPC_DAC->CR = val & 0xFFC0;             /* Set Speaker Output */
+  LPC_DAC->CR = val & 0xFFC0;             	/* Set Speaker Output */
 
   if ((Tick++ & 0x03FF) == 0) {             /* On every 1024th Tick */
     get_potval();                           /* Get Potenciometer Value */
@@ -109,12 +109,7 @@ void TIMER0_IRQHandler(void)
     } else {
       Volume = VolCur * PotVal;             /* Chained Volume Level */
     }
-
-    /* ------------------------------------------------ BARGRAPH ------------------------------------------------- */
-    GLCD_SetTextColor(Green);
-    GLCD_Bargraph(144, 7*24, 176, 20, PotVal);
-    /* ----------------------------------------------------------------------------------------------------------- */
-
+		
     val = VUM >> 20;                        /* Scale Accumulated Value */
     VUM = 0;                                /* Clear VUM */
     if (val > 7) val = 7;                   /* Limit Value */
@@ -122,7 +117,7 @@ void TIMER0_IRQHandler(void)
 
   LPC_TIM0->IR = 1;                         /* Clear Interrupt Flag */
 	
-	/* ---------------------------------------------- EDITED TO EXIT --------------------------------------------- */
+	/* ----------------------------------------------- EDITED TO EXIT ------------------------------------------------ */
 	KBDjoystick = get_button();
 	if (KBDjoystick == KBD_LEFT) {
 		USB_Connect(FALSE);		// Disconnect USB

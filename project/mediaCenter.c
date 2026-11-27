@@ -10,12 +10,11 @@
 #include "KBD.h"
 #include "GLCD.h"
 // Images for photo gallery
-// #include "sphere.c"
-// #include "rubixcube.c"
-// #include "canadadry.c"
 #include "chiikawa.c"
 #include "hachiware.c"
 #include "usagi.c"
+#include "Snoopy.c"
+#include "MP3Splash.c"
 // Audio files
 #include "usb.h"
 #include "usbcfg.h"
@@ -25,8 +24,6 @@
 
 #define __FI_Big			1
 #define __FI_Small		0
-
-#define Pink           0x9e276d
 
 // Bitband addresses to LEDs
 #define ADDRESS(x) (*((volatile unsigned long *)(x)))
@@ -48,6 +45,7 @@ int select;														// Variable to track indices
 
 extern int audioMain (void);
 extern void pongMain (void);
+extern void TicTacToe(void);
 
 /* ------------------------------------------------ Functions ------------------------------------------------ */
 // Create delay
@@ -61,7 +59,7 @@ void delay (volatile unsigned int count) {
 
 /* ------------------------------------------------ Main menu ------------------------------------------------ */
 void mainMenu (int select) {
-	GLCD_SetBackColor(Pink); 					// Background pink --> purple
+	GLCD_SetBackColor(Purple);
 	GLCD_SetTextColor(White);
 	GLCD_DisplayString(0, 0, __FI_Big, "                    ");
 	GLCD_DisplayString(1, 0, __FI_Big, "     Main Menu      ");
@@ -115,20 +113,21 @@ void photoGallery (void) {
 	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 	
 	while (loopExit){
+		// delay(1000);
 		joystick = get_button();
 
 		if (select == 1) {
-			GLCD_Bitmap(60, 0, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
+			GLCD_Bitmap(60, 1, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
 		} else if (select == 2) {
-			GLCD_Bitmap(60, 0, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
+			GLCD_Bitmap(60, 1, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
 		} else {
-			GLCD_Bitmap(60, 0, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
+			GLCD_Bitmap(60, 1, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
 		}
 		
 		switch (joystick) {
 			case KBD_UP :
 				// Go to previous index
-				if (select < 3) {
+				if (select < 3){
 					select++;
 				} else if (select == 3) {
 					select = 1;
@@ -136,7 +135,7 @@ void photoGallery (void) {
 				break;
 			case KBD_DOWN :
 				// Go to next index
-				if (select > 1) {
+				if (select > 1){
 					select--;
 				} else if (select == 1) {
 					select = 3;
@@ -155,12 +154,8 @@ void photoGallery (void) {
 
 /* ----------------------------------------------- MP3 player ------------------------------------------------ */
 void MP3player (void) {
-	GLCD_Clear(White);											// Clear graphical LCD display
-	GLCD_SetBackColor(Purple);
-	GLCD_SetTextColor(White);
-	GLCD_DisplayString(27, 0, __FI_Small, "                                                     ");
-	GLCD_DisplayString(28, 0, __FI_Small, "           LEFT to exit back to main menu            ");
-	GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
+	GLCD_Clear(White);											// Clear graphical LCD display	
+	GLCD_Bitmap(0, 0, MP3SPLASH_WIDTH, MP3SPLASH_HEIGHT, (unsigned char*)MP3SPLASH_pixel_data);
 	
 	audioMain();
 }
@@ -189,7 +184,7 @@ void gameMenu (void) {
 		GLCD_DisplayString(28, 0, __FI_Small, "           LEFT to exit back to main menu            ");
 		GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 		
-		if (select == 1) {
+		if (select == 1){
 			GLCD_SetBackColor(White);
 			GLCD_SetTextColor(Black);
 			GLCD_DisplayString(4, 0, __FI_Big, " Single player:     ");
@@ -212,13 +207,13 @@ void gameMenu (void) {
 		switch (joystick){
 			case KBD_DOWN :
 				// Go down menu options
-				if (select < 2) {
+				if (select < 2){
 					select++;
 				}
 				break;
 			case KBD_UP :
 				// Go up menu options
-				if (select > 1) {
+				if (select > 1){
 					select--;
 				}
 				break;

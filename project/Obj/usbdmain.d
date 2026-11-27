@@ -9,5 +9,6 @@
 .\obj\usbdmain.o: usbhw.h
 .\obj\usbdmain.o: usbcore.h
 .\obj\usbdmain.o: usbaudio.h
+.\obj\usbdmain.o: GLCD.h
 .\obj\usbdmain.o: KBD.h
 .\obj\usbdmain.o: C:\Users\ECBME\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.6.0\Device\Include\LPC17xx.H

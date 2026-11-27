@@ -424,19 +424,49 @@
               <FilePath>.\KBD.c</FilePath>
             </File>
             <File>
-              <FileName>rubixcube.c</FileName>
+              <FileName>chiikawa.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\rubixcube.c</FilePath>
+              <FilePath>.\chiikawa.c</FilePath>
             </File>
             <File>
-              <FileName>sphere.c</FileName>
+              <FileName>hachiware.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\sphere.c</FilePath>
+              <FilePath>.\hachiware.c</FilePath>
             </File>
             <File>
-              <FileName>canadadry.c</FileName>
+              <FileName>usagi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\canadadry.c</FilePath>
+              <FilePath>.\usagi.c</FilePath>
+            </File>
+            <File>
+              <FileName>MP3Splash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\MP3Splash.c</FilePath>
+            </File>
+            <File>
+              <FileName>Cursor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Cursor.c</FilePath>
+            </File>
+            <File>
+              <FileName>Blank.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Blank.c</FilePath>
+            </File>
+            <File>
+              <FileName>O.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\O.c</FilePath>
+            </File>
+            <File>
+              <FileName>X.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\X.c</FilePath>
+            </File>
+            <File>
+              <FileName>TicTacToe.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\TicTacToe.c</FilePath>
             </File>
             <File>
               <FileName>pong.c</FileName>
