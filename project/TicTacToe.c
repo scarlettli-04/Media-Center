@@ -92,14 +92,14 @@ void erasePosition (int prevCursorCol, int prevCursorRow) {
     xPos = 68 + (prevCursorCol * 63);
     yPos = 12 + (prevCursorRow * 63);
 		
-		// Check if prev. position has X or O
-		if (board[prevCursorRow][prevCursorCol] == 'X') {
-			GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
-		} else if (board[prevCursorRow][prevCursorCol] == 'O') {
-			GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
-		} else {
-			GLCD_Bitmap(xPos, yPos, BLANK_WIDTH, BLANK_HEIGHT, (unsigned char*)BLANK_PIXEL_DATA);
-		}
+	// Check if prev. position has X or O
+	if (board[prevCursorRow][prevCursorCol] == 'X') {
+		GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
+	} else if (board[prevCursorRow][prevCursorCol] == 'O') {
+		GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
+	} else {
+		GLCD_Bitmap(xPos, yPos, BLANK_WIDTH, BLANK_HEIGHT, (unsigned char*)BLANK_PIXEL_DATA);
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -109,14 +109,14 @@ void drawSymbol (int cursorCol, int cursorRow, char symbol) {
     // Draw the symbol (X or O) at the current position
     int xPos, yPos;
 
-		xPos = 68 + (cursorCol * 63);
-		yPos = 12 + (cursorRow * 63);
-		
-		if (symbol == 'X') {
-			GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
-		} else {
-			GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
-		}
+	xPos = 68 + (cursorCol * 63);
+	yPos = 12 + (cursorRow * 63);
+	
+	if (symbol == 'X') {
+		GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
+	} else {
+		GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -148,15 +148,15 @@ int checkWin (char currentPlayer) {
 
 /* ---------------------------------------------- Main function ---------------------------------------------- */
 void TicTacToe (void) {
-		uint32_t KBDval;
-		int cursorRow = 1;      // Initial position in the middle of board
-		int cursorCol = 1;      // Initial position in the middle of board
-		int prevCursorRow;			// Track previous row of cursor
-		int prevCursorCol;			// Track previous column of cursor
-		char player = 'O';      // Track current player (O plays first)
-		int moves = 0;					// Track number of moves
+	uint32_t KBDval;
+	int cursorRow = 1;      // Initial position in the middle of board
+	int cursorCol = 1;      // Initial position in the middle of board
+	int prevCursorRow;			// Track previous row of cursor
+	int prevCursorCol;			// Track previous column of cursor
+	char player = 'O';      // Track current player (O plays first)
+	int moves = 0;					// Track number of moves
     int exitLoop = 1;
-		memset(board, 0, sizeof(board));	// Reset board
+	memset(board, 0, sizeof(board));	// Reset board
 
     GLCD_Clear(White);																// Clear graphical LCD display
     GLCD_SetBackColor(Purple);
@@ -168,18 +168,18 @@ void TicTacToe (void) {
     GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 
     drawBoard();
-		drawPosition(cursorCol, cursorRow);																		// Draw cursor on current placement (center of board default)
+	drawPosition(cursorCol, cursorRow);																		// Draw cursor on current placement (center of board default)
 
     while (exitLoop) {
         KBDval = get_button();
-				delay(400000);
+		delay(400000);
 			
-				prevCursorRow = cursorRow;
-				prevCursorCol = cursorCol;
+		prevCursorRow = cursorRow;
+		prevCursorCol = cursorCol;
 
         sprintf(text, "Player %c's turn", player); 												// Format text for print out
-			  GLCD_SetBackColor(Purple);
-				GLCD_SetTextColor(White);
+		GLCD_SetBackColor(Purple);
+		GLCD_SetTextColor(White);
         GLCD_DisplayString(26, 17, __FI_Small, text);
 
         // Check joystick position to move cursor
@@ -187,48 +187,48 @@ void TicTacToe (void) {
             case KBD_LEFT :
                 // Move position to the left
                 if ((cursorCol > 0)) {
-										erasePosition (prevCursorCol, prevCursorRow);
-										cursorCol--;
-										if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
-											// Check if current position has been marked already
-											drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-										}
+					erasePosition (prevCursorCol, prevCursorRow);
+					cursorCol--;
+					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
+						// Check if current position has been marked already
+						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+					}
                 }
                 break;
             case KBD_RIGHT :
                 // Move position to the right
                 if ((cursorCol < 2)) {
-										erasePosition (prevCursorCol, prevCursorRow);
-										cursorCol++;
-										if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
-											drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-										} else if (cursorCol < 2) {
-											cursorCol++; 																					// Skip to next if position is on X or O
-										}
+					erasePosition (prevCursorCol, prevCursorRow);
+					cursorCol++;
+					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
+						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+					} else if (cursorCol < 2) {
+						cursorCol++; 																					// Skip to next if position is on X or O
+					}
                 }
                 break;
             case KBD_UP :
                 // Move position up
                 if ((cursorRow > 0)) {
-										erasePosition (prevCursorCol, prevCursorRow);
-										cursorRow--;
-										if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
-											drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-										} else if (cursorRow > 0) {
-											cursorRow--; 																					// Skip to next if position is on X or O
-										}
+					erasePosition (prevCursorCol, prevCursorRow);
+					cursorRow--;
+					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
+						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+					} else if (cursorRow > 0) {
+						cursorRow--; 																					// Skip to next if position is on X or O
+					}
                 }
                 break;
             case KBD_DOWN :
                 // Move position down
                 if ((cursorRow < 2)) {
-										erasePosition (prevCursorCol, prevCursorRow);
-										cursorRow++;
-										if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
-											drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-										} else if (cursorRow < 2) {
-											cursorRow--; 																					// Skip to next if position is on X or O
-										}
+					erasePosition (prevCursorCol, prevCursorRow);
+					cursorRow++;
+					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
+						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+					} else if (cursorRow < 2) {
+						cursorRow--; 																					// Skip to next if position is on X or O
+					}
                 }
                 break;
         }
@@ -238,24 +238,24 @@ void TicTacToe (void) {
             // Select the current position
             if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')) {
                 board[cursorRow][cursorCol] = player;
-								moves++;
-							
-								// Check for win condition
-								if (checkWin(player)) {
-										sprintf(text, "Player %c wins!", player); 		// Format text for print out
-										exitLoop = 0;
-								} else if (moves == 9) {
-										sprintf(text, " It's a draw!"); 		            				// Format text for print out
-										exitLoop = 0;
-								}
-							
-								if (player == 'O') {
-										drawSymbol(cursorCol, cursorRow, player);				// Draw X
-										player = 'X';																		// Switch to player X after O plays
-								} else {
-										drawSymbol(cursorCol, cursorRow, player);				// Draw O
-										player = 'O';
-								}
+				moves++;
+			
+				// Check for win condition
+				if (checkWin(player)) {
+						sprintf(text, "Player %c wins!", player); 		// Format text for print out
+						exitLoop = 0;
+				} else if (moves == 9) {
+						sprintf(text, " It's a draw!"); 		            				// Format text for print out
+						exitLoop = 0;
+				}
+			
+				if (player == 'O') {
+						drawSymbol(cursorCol, cursorRow, player);				// Draw X
+						player = 'X';																		// Switch to player X after O plays
+				} else {
+						drawSymbol(cursorCol, cursorRow, player);				// Draw O
+						player = 'O';
+				}
             }
         }
     }
@@ -263,15 +263,15 @@ void TicTacToe (void) {
     GLCD_Clear(Black);											// Clear graphical LCD display
     GLCD_SetBackColor(Black);
     GLCD_SetTextColor(White);
-		GLCD_DisplayString(3, 0, __FI_Big, "     GAME OVER      ");
-		GLCD_DisplayString(5, 3, __FI_Big, text);
+	GLCD_DisplayString(3, 0, __FI_Big, "     GAME OVER      ");
+	GLCD_DisplayString(5, 3, __FI_Big, text);
     GLCD_DisplayString(22, 0, __FI_Small, "       Move joystick to exit back to game menu       ");
 		
     // Wait for user to move joystick to exit back to game menu
     while (1) {
         KBDval = get_button();
         if ((KBDval == KBD_LEFT) || (KBDval == KBD_RIGHT) || (KBDval == KBD_UP) || (KBDval == KBD_DOWN)) {
-						GLCD_Clear(White);
+			GLCD_Clear(White);
             break;
         }
     }
