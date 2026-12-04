@@ -12,6 +12,20 @@
 #define __FI_Big			1
 #define __FI_Small		0
 
+extern void delay (int);
+
+// Bitband addresses to LEDs
+#define ADDRESS(x) (*((volatile unsigned long *)(x)))
+#define BitBand(x, y) ADDRESS(((unsigned long)(x) & 0xF0000000) | 0x02000000 |(((unsigned long)(x) & 0x000FFFFF) << 5) | ((y) << 2))
+#define LED1 BitBand(&LPC_GPIO1->FIOPIN, 28)
+#define LED2 BitBand(&LPC_GPIO1->FIOPIN, 29)
+#define LED3 BitBand(&LPC_GPIO1->FIOPIN, 31)
+#define LED4 BitBand(&LPC_GPIO2->FIOPIN, 2)
+#define LED5 BitBand(&LPC_GPIO2->FIOPIN, 3)
+#define LED6 BitBand(&LPC_GPIO2->FIOPIN, 4)
+#define LED7 BitBand(&LPC_GPIO2->FIOPIN, 5)
+#define LED8 BitBand(&LPC_GPIO2->FIOPIN, 6)
+
 int x, y;
 
 /* ---------------------------------------------- Game constants --------------------------------------------- */
@@ -236,6 +250,35 @@ void resetGame (void) {
 /* ----------------------------------------------------------------------------------------------------------- */
 
 
+/* --------------------------------------------------- LEDs -------------------------------------------------- */
+void LEDwin (void) {
+	for (x = 0 ; x < 2 ; x++) {
+		LED1 = 1;
+		LED2 = 1;
+		LED3 = 1;
+		LED4 = 1;
+		LED5 = 1;
+		LED6 = 1;
+		LED7 = 1;
+		LED8 = 1;
+		
+		delay (100000);
+		
+		LED1 = 0;
+		LED2 = 0;
+		LED3 = 0;
+		LED4 = 0;
+		LED5 = 0;
+		LED6 = 0;
+		LED7 = 0;
+		LED8 = 0;
+		
+		delay (100000);
+	}
+}
+/* ----------------------------------------------------------------------------------------------------------- */
+
+
 /* ----------------------------------------- Ball collision/movement ----------------------------------------- */
 void ballMovement (void) {
 
@@ -255,6 +298,7 @@ void ballMovement (void) {
 		// Check if ball goes through gate on left wall
 		if ((ball_y - BALL_SIZE >= TOP_GATE) && (ball_y + BALL_SIZE <= BOTTOM_GATE)) {
 			p2++;
+			LEDwin();
 			resetGame();
 			return;
 		}
@@ -263,6 +307,7 @@ void ballMovement (void) {
 		// Check if ball goes through gate on right wall
 		if ((ball_y - BALL_SIZE >= TOP_GATE) && (ball_y + BALL_SIZE <= BOTTOM_GATE)) {
 			p1++;
+			LEDwin();
 			resetGame();
 			return;
 		}

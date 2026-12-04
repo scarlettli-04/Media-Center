@@ -25,18 +25,6 @@
 #define __FI_Big			1
 #define __FI_Small		0
 
-// Bitband addresses to LEDs
-#define ADDRESS(x) (*((volatile unsigned long *)(x)))
-#define BitBand(x, y) ADDRESS(((unsigned long)(x) & 0xF0000000) | 0x02000000 |(((unsigned long)(x) & 0x000FFFFF) << 5) | ((y) << 2))
-#define LED1 BitBand(&LPC_GPIO1->FIOPIN, 28)
-#define LED2 BitBand(&LPC_GPIO1->FIOPIN, 29)
-#define LED3 BitBand(&LPC_GPIO1->FIOPIN, 31)
-#define LED4 BitBand(&LPC_GPIO2->FIOPIN, 2)
-#define LED5 BitBand(&LPC_GPIO2->FIOPIN, 3)
-#define LED6 BitBand(&LPC_GPIO2->FIOPIN, 4)
-#define LED7 BitBand(&LPC_GPIO2->FIOPIN, 5)
-#define LED8 BitBand(&LPC_GPIO2->FIOPIN, 6)
-
 // Global variables
 uint32_t joystick;										// KBD value (i.e. joystick reading value)
 int loopExit;													// Variable to exit loop from switch case
@@ -117,11 +105,11 @@ void photoGallery (void) {
 		joystick = get_button();
 
 		if (select == 1) {
-			GLCD_Bitmap(60, 1, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
+			GLCD_Bitmap(60, 5, CHIIKAWA_WIDTH, CHIIKAWA_HEIGHT, (unsigned char*)CHIIKAWA_PIXEL_DATA);
 		} else if (select == 2) {
-			GLCD_Bitmap(60, 1, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
+			GLCD_Bitmap(60, 5, HACHIIWARE_WIDTH, HACHIIWARE_HEIGHT, (unsigned char*)HACHIIWARE_PIXEL_DATA);
 		} else {
-			GLCD_Bitmap(60, 1, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
+			GLCD_Bitmap(60, 5, USAGI_WIDTH, USAGI_HEIGHT, (unsigned char*)USAGI_PIXEL_DATA);
 		}
 		
 		switch (joystick) {
@@ -156,6 +144,7 @@ void photoGallery (void) {
 void MP3player (void) {
 	GLCD_Clear(White);											// Clear graphical LCD display	
 	GLCD_Bitmap(0, 0, MP3SPLASH_WIDTH, MP3SPLASH_HEIGHT, (unsigned char*)MP3SPLASH_pixel_data);
+	delay (10000);
 	
 	audioMain();
 }
