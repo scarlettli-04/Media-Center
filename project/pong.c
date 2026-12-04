@@ -30,9 +30,9 @@ int x, y;
 
 /* ---------------------------------------------- Game constants --------------------------------------------- */
 // Dynamic elements
-int BALL_SIZE = 5;		// HALF ball size
-int PADDLE_H = 20;		// HALF paddle height
-int PADDLE_W = 10;		// Paddle width
+int BALL_SIZE = 5;			// HALF ball size
+int PADDLE_H = 20;			// HALF paddle height
+int PADDLE_W = 10;			// Paddle width
 int P1_X = 30;				// left edge of paddle 1
 int P2_X = 280; 			// left edge of paddle 2
 
@@ -66,16 +66,16 @@ int speedIncrement = 1;					// Increase speed after hitting paddle of P1
 volatile int dx = 6;
 volatile int dy = 6;
 
-volatile int ball_x = 160;			// Track ball movement in x direction: initial position in the middle of board
-volatile int ball_y = 100;			// Track ball movement in y direction: initial position in the middle of board
+volatile int ball_x = 160;				// Track ball movement in x direction: initial position in the middle of board
+volatile int ball_y = 100;				// Track ball movement in y direction: initial position in the middle of board
 volatile int prev_ball_x = 160;	// Track previous ball direction
 volatile int prev_ball_y = 100;	// Track previous ball direction
 
 volatile int p1_y = 100;				// Track player 1 movement based on joystick: initial position in the middle of board
 volatile int p2_y = 100;				// Track player 2 movement (auto controlled based on balls movement): initial position in the middle of board
 
-volatile int erase_y1 = 0;			// Track y placement to erase paddle position when movement occurs
-volatile int erase_y2 = 0;			// Track y placement to erase paddle position when movement occurs
+volatile int erase_y1 = 0;				// Track y placement to erase paddle position when movement occurs
+volatile int erase_y2 = 0;				// Track y placement to erase paddle position when movement occurs
 
 // Track scores
 volatile int p1;
