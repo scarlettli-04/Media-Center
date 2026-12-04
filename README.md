@@ -43,7 +43,7 @@ List of main project files:
 ## A. Main Menu and Main Function
 List of main project files:
 - [main.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/main.c)
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 
 The main menu is first called within the main file. The function for the main menu itself takes in an integer parameter which is an integer variable used to track which line of the menu the user is on. Within the main file, a switch case based on the joystick direction is used to increase or decrease the variable tracking the menu line (variable is limited between one to three). In particular, when the joystick goes up, the variable is decreased by one. When the joystick goes down, the variable is increased by one. When the joystick is pressed down, based on the value of the menu line variable one of the three functions are called as previously discussed. The following is the pseudo code for the main file:  
 ```
@@ -84,7 +84,7 @@ end if
 ## B. Photo Gallery
 List of main project files:
 - [main.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/main.c)
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 - [chiikawa.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/chiikawa.c)
 - [hachiware,c](https://github.com/scarlettli-04/Media-Center/blob/main/project/hachiware.c)
 - [usagi.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/usagi.c)
@@ -130,7 +130,7 @@ while loopExit
 ## C. MP3 Player
 List of main project files:
 - [main.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/main.c)
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 - [usbdmain.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/usbdmain.c)
 - [MP3Splash.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/MP3Splash.c)
 - [GLCD_SPI_LPC1700.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/GLCD_SPI_LPC1700.c)
@@ -153,7 +153,7 @@ end if
 ## D. Game Menu
 List of main project files:
 - [main.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/main.c)
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 
 The Game Selection Menu is similar to the Main Menu but does not take in any parameters. A variable is used to track which option the user is hovering over based on if the joystick is pushed up or down. If the joystick is selected, the option being hovered over will call a function to the game it corresponds to. The option being hovered over is magenta with an arrow pointing to it. The following is the pseudo code for the Game Menu:  
 ```
@@ -190,7 +190,7 @@ while loopExit
 ```
 
 ### _1) Game 1: pong_
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 - [pong.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/pong.c)
 - [GLCD_SPI_LPC1700.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/GLCD_SPI_LPC1700.c)
 - [KBD.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/KBD.c)
@@ -243,7 +243,7 @@ Loop forever
 ```
 
 ### _2) Game 2: tic tac toe_
-- [mediaCenter.vhd](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
+- [mediaCenter.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/mediaCenter.c)
 - [TicTacToe.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/TicTacToe.c)
 - [Cursor.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/Cursor.c)
 - [Blank.c](https://github.com/scarlettli-04/Media-Center/blob/main/project/Blank.c)
