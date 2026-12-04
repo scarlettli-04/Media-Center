@@ -151,20 +151,17 @@ int checkWin (char currentPlayer) {
 /* ---------------------------------------------- Main function ---------------------------------------------- */
 void TicTacToe (void) {
 	uint32_t KBDval;
-	int cursorRow = 1;      // Initial position in the middle of board
-	int cursorCol = 1;      // Initial position in the middle of board
+	int cursorRow = 1;      	// Initial position in the middle of board
+	int cursorCol = 1;      	// Initial position in the middle of board
 	int prevCursorRow;			// Track previous row of cursor
 	int prevCursorCol;			// Track previous column of cursor
-	char player = 'O';      // Track current player (O plays first)
-	int moves = 0;					// Track number of moves
-<<<<<<< HEAD
+	char player = 'O';     		// Track current player (O plays first)
+	int moves = 0;				// Track number of moves
+
 	int exitLoop = 1;
-=======
-    int exitLoop = 1;
->>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 	memset(board, 0, sizeof(board));	// Reset board
 
-    GLCD_Clear(White);																// Clear graphical LCD display
+    GLCD_Clear(White);					// Clear graphical LCD display
     GLCD_SetBackColor(Purple);
     GLCD_SetTextColor(White);
     GLCD_DisplayString(25, 0, __FI_Small, "                                                     ");
@@ -174,7 +171,7 @@ void TicTacToe (void) {
     GLCD_DisplayString(29, 0, __FI_Small, "                                                     ");
 
     drawBoard();
-	drawPosition(cursorCol, cursorRow);																		// Draw cursor on current placement (center of board default)
+	drawPosition(cursorCol, cursorRow);		// Draw cursor on current placement (center of board default)
 
     while (exitLoop) {
         KBDval = get_button();
@@ -183,7 +180,7 @@ void TicTacToe (void) {
 		prevCursorRow = cursorRow;
 		prevCursorCol = cursorCol;
 
-        sprintf(text, "Player %c's turn", player); 												// Format text for print out
+        sprintf(text, "Player %c's turn", player); 	// Format text for print out
 		GLCD_SetBackColor(Purple);
 		GLCD_SetTextColor(White);
         GLCD_DisplayString(26, 17, __FI_Small, text);
@@ -208,11 +205,8 @@ void TicTacToe (void) {
 					cursorCol++;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-<<<<<<< HEAD
-=======
 					} else if (cursorCol < 2) {
-						cursorCol++; 																					// Skip to next if position is on X or O
->>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
+						cursorCol++; 															// Skip to next if position is on X or O
 					}
                 }
                 break;
@@ -223,11 +217,8 @@ void TicTacToe (void) {
 					cursorRow--;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-<<<<<<< HEAD
-=======
 					} else if (cursorRow > 0) {
-						cursorRow--; 																					// Skip to next if position is on X or O
->>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
+						cursorRow--; 															// Skip to next if position is on X or O
 					}
                 }
                 break;
@@ -238,11 +229,8 @@ void TicTacToe (void) {
 					cursorRow++;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
-<<<<<<< HEAD
-=======
 					} else if (cursorRow < 2) {
-						cursorRow--; 																					// Skip to next if position is on X or O
->>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
+						cursorRow--; 															// Skip to next if position is on X or O
 					}
                 }
                 break;
@@ -257,43 +245,40 @@ void TicTacToe (void) {
 			
 				// Check for win condition
 				if (checkWin(player)) {
-<<<<<<< HEAD
 					sprintf(text, "Player %c wins!", player); 		// Format text for print out
 					LEDwin();
 					exitLoop = 0;
 				} else if (moves == 9) {
-					sprintf(text, " It's a draw!"); 		            				// Format text for print out
+					sprintf(text, " It's a draw!"); 		        // Format text for print out
 					LEDwin();
 					exitLoop = 0;
 				}
 			
 				if (player == 'O') {
-					drawSymbol(cursorCol, cursorRow, player);				// Draw X
-					player = 'X';																		// Switch to player X after O plays
+					drawSymbol(cursorCol, cursorRow, player);		// Draw X
+					player = 'X';									// Switch to player X after O plays
 				} else {
-					drawSymbol(cursorCol, cursorRow, player);				// Draw O
+					drawSymbol(cursorCol, cursorRow, player);		// Draw O
 					player = 'O';
-=======
-						sprintf(text, "Player %c wins!", player); 		// Format text for print out
+						sprintf(text, "Player %c wins!", player); 	// Format text for print out
 						exitLoop = 0;
 				} else if (moves == 9) {
-						sprintf(text, " It's a draw!"); 		            				// Format text for print out
+						sprintf(text, " It's a draw!"); 		    // Format text for print out
 						exitLoop = 0;
 				}
 			
 				if (player == 'O') {
-						drawSymbol(cursorCol, cursorRow, player);				// Draw X
-						player = 'X';																		// Switch to player X after O plays
+						drawSymbol(cursorCol, cursorRow, player);	// Draw X
+						player = 'X';								// Switch to player X after O plays
 				} else {
-						drawSymbol(cursorCol, cursorRow, player);				// Draw O
+						drawSymbol(cursorCol, cursorRow, player);	// Draw O
 						player = 'O';
->>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 				}
             }
         }
     }
 
-    GLCD_Clear(Black);											// Clear graphical LCD display
+    GLCD_Clear(Black);												// Clear graphical LCD display
     GLCD_SetBackColor(Black);
     GLCD_SetTextColor(White);
 	GLCD_DisplayString(3, 0, __FI_Big, "     GAME OVER      ");
