@@ -356,9 +356,9 @@ void pongMain (void) {
 				} else {
 					GLCD_DisplayString(5, 0, __FI_Big, "        Draw        ");
 				}
-        if ((KBDval == KBD_LEFT) || (KBDval == KBD_RIGHT) || (KBDval == KBD_UP) || (KBDval == KBD_DOWN)) {
-            exitLoop = 0;
-        }
+		        if ((KBDval == KBD_LEFT) || (KBDval == KBD_RIGHT) || (KBDval == KBD_UP) || (KBDval == KBD_DOWN)) {
+		            exitLoop = 0;
+		        }
 			}
 			GLCD_Clear(White);
 			break;
