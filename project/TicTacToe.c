@@ -94,14 +94,14 @@ void erasePosition (int prevCursorCol, int prevCursorRow) {
     xPos = 68 + (prevCursorCol * 63);
     yPos = 12 + (prevCursorRow * 63);
 		
-		// Check if prev. position has X or O
-		if (board[prevCursorRow][prevCursorCol] == 'X') {
-			GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
-		} else if (board[prevCursorRow][prevCursorCol] == 'O') {
-			GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
-		} else {
-			GLCD_Bitmap(xPos, yPos, BLANK_WIDTH, BLANK_HEIGHT, (unsigned char*)BLANK_PIXEL_DATA);
-		}
+	// Check if prev. position has X or O
+	if (board[prevCursorRow][prevCursorCol] == 'X') {
+		GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
+	} else if (board[prevCursorRow][prevCursorCol] == 'O') {
+		GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
+	} else {
+		GLCD_Bitmap(xPos, yPos, BLANK_WIDTH, BLANK_HEIGHT, (unsigned char*)BLANK_PIXEL_DATA);
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -111,14 +111,14 @@ void drawSymbol (int cursorCol, int cursorRow, char symbol) {
     // Draw the symbol (X or O) at the current position
     int xPos, yPos;
 
-		xPos = 68 + (cursorCol * 63);
-		yPos = 12 + (cursorRow * 63);
-		
-		if (symbol == 'X') {
-			GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
-		} else {
-			GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
-		}
+	xPos = 68 + (cursorCol * 63);
+	yPos = 12 + (cursorRow * 63);
+	
+	if (symbol == 'X') {
+		GLCD_Bitmap(xPos, yPos, X_WIDTH, X_HEIGHT, (unsigned char*)X_PIXEL_DATA);
+	} else {
+		GLCD_Bitmap(xPos, yPos, O_WIDTH, O_HEIGHT, (unsigned char*)O_PIXEL_DATA);
+	}
 }
 /* ----------------------------------------------------------------------------------------------------------- */
 
@@ -157,7 +157,11 @@ void TicTacToe (void) {
 	int prevCursorCol;			// Track previous column of cursor
 	char player = 'O';      // Track current player (O plays first)
 	int moves = 0;					// Track number of moves
+<<<<<<< HEAD
 	int exitLoop = 1;
+=======
+    int exitLoop = 1;
+>>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 	memset(board, 0, sizeof(board));	// Reset board
 
     GLCD_Clear(White);																// Clear graphical LCD display
@@ -204,6 +208,11 @@ void TicTacToe (void) {
 					cursorCol++;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+<<<<<<< HEAD
+=======
+					} else if (cursorCol < 2) {
+						cursorCol++; 																					// Skip to next if position is on X or O
+>>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 					}
                 }
                 break;
@@ -214,6 +223,11 @@ void TicTacToe (void) {
 					cursorRow--;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+<<<<<<< HEAD
+=======
+					} else if (cursorRow > 0) {
+						cursorRow--; 																					// Skip to next if position is on X or O
+>>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 					}
                 }
                 break;
@@ -224,6 +238,11 @@ void TicTacToe (void) {
 					cursorRow++;
 					if ((board[cursorRow][cursorCol] != 'X') && (board[cursorRow][cursorCol] != 'O')){
 						drawPosition(cursorCol, cursorRow);										// Draw cursor on placement
+<<<<<<< HEAD
+=======
+					} else if (cursorRow < 2) {
+						cursorRow--; 																					// Skip to next if position is on X or O
+>>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 					}
                 }
                 break;
@@ -238,6 +257,7 @@ void TicTacToe (void) {
 			
 				// Check for win condition
 				if (checkWin(player)) {
+<<<<<<< HEAD
 					sprintf(text, "Player %c wins!", player); 		// Format text for print out
 					LEDwin();
 					exitLoop = 0;
@@ -253,6 +273,21 @@ void TicTacToe (void) {
 				} else {
 					drawSymbol(cursorCol, cursorRow, player);				// Draw O
 					player = 'O';
+=======
+						sprintf(text, "Player %c wins!", player); 		// Format text for print out
+						exitLoop = 0;
+				} else if (moves == 9) {
+						sprintf(text, " It's a draw!"); 		            				// Format text for print out
+						exitLoop = 0;
+				}
+			
+				if (player == 'O') {
+						drawSymbol(cursorCol, cursorRow, player);				// Draw X
+						player = 'X';																		// Switch to player X after O plays
+				} else {
+						drawSymbol(cursorCol, cursorRow, player);				// Draw O
+						player = 'O';
+>>>>>>> 31f70cce8cc8dc706b40a51cb2ee0337d5d6fed5
 				}
             }
         }
