@@ -1,4 +1,21 @@
 # Media Center
+[I. Overview](https://github.com/scarlettli-04/Media-Center/tree/main#i-overview)  
+[II. Implementation](https://github.com/scarlettli-04/Media-Center/tree/main#ii-implementation)
+- [A. Main Menu](https://github.com/scarlettli-04/Media-Center/tree/main#a-main-menu)
+- [B. Photo Gallery](https://github.com/scarlettli-04/Media-Center/tree/main#b-photo-gallery)
+- [C. MP3 Player](https://github.com/scarlettli-04/Media-Center/tree/main#c-mp3-player)
+- [D. Game Menu](https://github.com/scarlettli-04/Media-Center/tree/main#d-game-menu)
+
+[III. Design](https://github.com/scarlettli-04/Media-Center/tree/main#iii-design)
+- [A. Main Menu and Main Function](https://github.com/scarlettli-04/Media-Center/tree/main#a-main-menu-and-main-function)
+- [B. Photo Gallery](https://github.com/scarlettli-04/Media-Center/tree/main#b-photo-gallery-1)
+- [C. MP3 Player](https://github.com/scarlettli-04/Media-Center/tree/main#c-mp3-player-1)
+- [D. Game Menu](https://github.com/scarlettli-04/Media-Center/tree/main#d-game-menu-1)
+- [_1) Game 1: Pong_](https://github.com/scarlettli-04/Media-Center/tree/main#1-game-1-pong-1)
+- [_2) Game 2: Tic Tac Toe_](https://github.com/scarlettli-04/Media-Center/tree/main#2-game-2-tic-tac-toe-1)
+
+[IV. Results]()
+
 # I. Overview
 This media center project uses the MCB1700 board and Kiel uVision (compiler version 5). Features include a photo gallery capable of displaying bmp files, an MP3 player that streams audio from the board via USB connection to PC with potentiometer for volume control, and a game center with options including Pong (single player) and Tic Tac Toe (multiplayer) that the user can play. All controls are from the joystick input located on the board. 
 
@@ -331,3 +348,5 @@ Loop forever
 		Clear LCD to white
 		Break loop
 ```
+
+## IV. Result
