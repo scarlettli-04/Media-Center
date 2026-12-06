@@ -14,7 +14,7 @@
 - [_1) Game 1: Pong_](https://github.com/scarlettli-04/Media-Center/tree/main#1-game-1-pong-1)
 - [_2) Game 2: Tic Tac Toe_](https://github.com/scarlettli-04/Media-Center/tree/main#2-game-2-tic-tac-toe-1)
 
-[IV. On Board Results]()
+[IV. On Board Results](https://github.com/scarlettli-04/Media-Center/tree/main#iv-on-board-results)
 - [A. Main Menu](https://github.com/scarlettli-04/Media-Center/tree/main#a-main-menu-1)
 - [B. Photo Gallery](https://github.com/scarlettli-04/Media-Center/tree/main#b-photo-gallery-2)
 - [C. MP3 Player](https://github.com/scarlettli-04/Media-Center/tree/main#c-mp3-player-2)
