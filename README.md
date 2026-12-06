@@ -14,7 +14,13 @@
 - [_1) Game 1: Pong_](https://github.com/scarlettli-04/Media-Center/tree/main#1-game-1-pong-1)
 - [_2) Game 2: Tic Tac Toe_](https://github.com/scarlettli-04/Media-Center/tree/main#2-game-2-tic-tac-toe-1)
 
-[IV. Results]()
+[IV. On Board Results]()
+- [A. Main Menu](https://github.com/scarlettli-04/Media-Center/tree/main#a-main-menu-1)
+- [B. Photo Gallery](https://github.com/scarlettli-04/Media-Center/tree/main#b-photo-gallery-2)
+- [C. MP3 Player](https://github.com/scarlettli-04/Media-Center/tree/main#c-mp3-player-2)
+- [D. Game Menu](https://github.com/scarlettli-04/Media-Center/tree/main#d-game-menu-2)
+- [_1) Game 1: Pong_](https://github.com/scarlettli-04/Media-Center/tree/main#1-game-1-pong-2)
+- [_2) Game 2: Tic Tac Toe_](https://github.com/scarlettli-04/Media-Center/tree/main#2-game-2-tic-tac-toe-2)
 
 # I. Overview
 This media center project uses the MCB1700 board and Kiel uVision (compiler version 5). Features include a photo gallery capable of displaying bmp files, an MP3 player that streams audio from the board via USB connection to PC with potentiometer for volume control, and a game center with options including Pong (single player) and Tic Tac Toe (multiplayer) that the user can play. All controls are from the joystick input located on the board. 
@@ -349,4 +355,45 @@ Loop forever
 		Break loop
 ```
 
-## IV. Result
+## IV. On Board Results
+## A. Main Menu
+**Figure 5**. LCD display for the Main Menu options.  
+![Main Menu Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/MainMenu.png)
+
+## B. Photo Gallery
+**Figure 6**. First image displayed in the LCD for the photo gallery.  
+![Photo Gallery Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/PhotoGallery1.png)
+
+**Figure 7**. Second image displayed in the LCD for the photo gallery.  
+![Photo Gallery Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/PhotoGallery2.png)
+
+**Figure 8**. Third image displayed in the LCD for the photo gallery.  
+![Photo Gallery Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/PhotoGallery3.png)
+
+## C. MP3 Player
+**Figure 9**. LCD display for the MP3 Player.  
+![MP3 Player Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/MP3Player.png)
+
+## D. Game Menu
+**Figure 10**. LCD display for the Game Menu options.  
+![Game Menu Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/GameMenu.png)
+
+### 1) Game 1: pong
+**Figure 11**. Pong game field display on LCD.  
+![Pong Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/Pong1.png)
+
+**Figure 12**. Game over display for Pong on LCD.  
+![Pong Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/Pong2.png)
+
+### 2) Game 2: tic tac toe
+**Figure 13**. Tic Tac Toe game board display on LCD (setup for player 'O').  
+![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe1.png)
+
+**Figure 14**. Tic Tac Toe game board display on LCD (setup for player 'X').  
+![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe3.png)
+
+**Figure 15**. Game over display for Tic Tac Toe on LCD for player 'O' win.  
+![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe2.png)
+
+**Figure 16**. Game over display for Tic Tac Toe on LCD for player 'X' win.  
+![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe3.png)
