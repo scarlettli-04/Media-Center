@@ -396,4 +396,4 @@ Loop forever
 ![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe2.png)
 
 **Figure 16**. Game over display for Tic Tac Toe on LCD for player 'X' win.  
-![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe3.png)
+![Tic Tac Toe Display](https://github.com/scarlettli-04/Media-Center/blob/main/images/TicTacToe4.png)
